@@ -166,7 +166,7 @@ export const CustomerPortalModal = ({ isOpen, onClose }) => {
                   textTransform: 'uppercase',
                 }}
               >
-                ROOTS <span style={{ color: '#C6A15B' }}>STUDIOS</span> &bull; CLIENT LOUNGE
+                ROOTS <span style={{ color: '#C6A15B' }}>STUDIEOZ</span> &bull; CLIENT LOUNGE
               </div>
               <div style={{ fontSize: '0.68rem', color: '#8E887E', letterSpacing: '0.14em', textTransform: 'uppercase' }}>
                 CUSTOMER APPOINTMENT &amp; PAYMENT CONCIERGE &bull; PHALTAN
@@ -226,7 +226,7 @@ export const CustomerPortalModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Dashboard Main Area */}
-        <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+        <div className="portal-layout-container" style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
           
           {/* If NOT logged in: Show Auth component */}
           {!customer ? (
@@ -250,6 +250,7 @@ export const CustomerPortalModal = ({ isOpen, onClose }) => {
             <>
               {/* Authenticated Left Navigation Sidebar */}
               <div
+                className="portal-sidebar"
                 style={{
                   width: '240px',
                   backgroundColor: '#101010',
@@ -307,7 +308,7 @@ export const CustomerPortalModal = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* Direct Booking Shortcut */}
-                <div style={{ padding: '16px 12px', backgroundColor: '#141414', border: '1px solid rgba(198, 161, 91, 0.2)', borderRadius: '2px', textAlign: 'center' }}>
+                <div className="portal-sidebar-shortcut" style={{ padding: '16px 12px', backgroundColor: '#141414', border: '1px solid rgba(198, 161, 91, 0.2)', borderRadius: '2px', textAlign: 'center' }}>
                   <span style={{ fontSize: '0.68rem', color: '#C6A15B', letterSpacing: '0.12em', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                     Need a touch-up?
                   </span>
@@ -324,6 +325,7 @@ export const CustomerPortalModal = ({ isOpen, onClose }) => {
 
               {/* Authenticated Right Content View */}
               <div
+                className="portal-content"
                 style={{
                   flex: 1,
                   padding: '30px',

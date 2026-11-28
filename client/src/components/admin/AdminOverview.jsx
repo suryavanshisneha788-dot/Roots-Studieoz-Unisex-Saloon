@@ -21,7 +21,7 @@ export const AdminOverview = ({ stats, loading, onNavigateTab }) => {
       <div style={{ textAlign: 'center', padding: '80px 20px', color: '#A6A097' }}>
         <Sparkles size={32} className="animate-spin" style={{ color: '#C6A15B', margin: '0 auto 16px' }} />
         <p style={{ fontFamily: 'var(--font-sans)', letterSpacing: '0.1em' }}>
-          Aggregating real-time salon operations from database...
+          Aggregating real-time saloon operations from database...
         </p>
       </div>
     );
@@ -52,7 +52,7 @@ export const AdminOverview = ({ stats, loading, onNavigateTab }) => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#C6A15B', marginBottom: '4px' }}>
             <Activity size={16} />
             <span style={{ fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', fontWeight: 600 }}>
-              Live Salon Operations &bull; Phaltan Atelier
+              Live Saloon Operations &bull; Phaltan Atelier
             </span>
           </div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', color: '#F8F6F0', fontWeight: 700 }}>

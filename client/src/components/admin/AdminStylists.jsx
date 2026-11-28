@@ -158,7 +158,7 @@ export const AdminStylists = () => {
       {loading ? (
         <div style={{ textAlign: 'center', padding: '60px 20px', color: '#A6A097' }}>
           <Sparkles size={24} className="animate-spin" style={{ margin: '0 auto 12px', color: '#C6A15B' }} />
-          Loading salon specialists roster...
+          Loading saloon specialists roster...
         </div>
       ) : (
         <div
@@ -303,7 +303,7 @@ export const AdminStylists = () => {
               {modalMode === 'add' ? 'Add Studio Specialist' : 'Edit Specialist Profile'}
             </h3>
             <p style={{ fontSize: '0.8rem', color: '#A6A097', marginBottom: '20px' }}>
-              Assign title, category discipline, and availability for salon client appointments.
+              Assign title, category discipline, and availability for saloon client appointments.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>

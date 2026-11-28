@@ -51,7 +51,8 @@ export const MakeupLooksStudio = ({ onDiscoverLook }) => {
       title: 'EDITORIAL & EXECUTIVE POLISH',
       tag: 'CLEAN BEAUTY',
       desc: 'Minimalist perfection for portfolio portraits, editorial shoots, and executive appearances focusing on immaculate, undetectable skin prep.',
-      image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80',
+      image: '/images/professional-makeup-editorial.jpg?v=2',
+      objectPosition: 'center 20%',
       specs: [
         { label: 'Skin Finish', val: 'Natural Skin Micro-Fine' },
         { label: 'Eye Focus', val: 'Defined Lash & Neutral Lid' },
@@ -124,7 +125,7 @@ export const MakeupLooksStudio = ({ onDiscoverLook }) => {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
           gap: '40px',
           backgroundColor: '#121212',
           border: '1px solid rgba(198, 161, 91, 0.25)',
@@ -144,7 +145,7 @@ export const MakeupLooksStudio = ({ onDiscoverLook }) => {
               objectFit: 'cover',
               objectPosition: activeStyle.objectPosition || 'center',
               display: 'block',
-              filter: (activeStyle.id === 'Bridal Makeup' || activeStyle.id === 'Party Makeup') ? 'brightness(0.96) contrast(1.05)' : 'brightness(0.85) contrast(1.1)',
+              filter: (activeStyle.id === 'Bridal Makeup' || activeStyle.id === 'Party Makeup' || activeStyle.id === 'Professional Makeup') ? 'brightness(0.96) contrast(1.05)' : 'brightness(0.85) contrast(1.1)',
             }}
           />
           <div

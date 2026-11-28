@@ -1,3 +1,6 @@
+@import './styles/cinematicAnimations.css';
+@import './styles/mobileResponsive.css';
+
 /* ==========================================================================
    ROOTS STUDIOS – LUXURY BRAND STYLESHEET
    Colors:
@@ -46,6 +49,7 @@ html {
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 body {
@@ -103,9 +107,13 @@ body {
   border: 1px solid var(--charcoal-border);
 }
 
+.gold-border-glow {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
 .gold-border-glow:hover {
   border-color: var(--champagne-gold);
-  box-shadow: 0 0 25px rgba(198, 161, 91, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 25px rgba(198, 161, 91, 0.25);
 }
 
 /* Glassmorphism */
@@ -142,9 +150,10 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  transition: var(--transition-smooth);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease;
   box-shadow: 0 4px 20px rgba(198, 161, 91, 0.25);
   text-decoration: none;
+  transform-style: preserve-3d;
 }
 
 .btn-gold::before {
@@ -159,8 +168,8 @@ body {
 }
 
 .btn-gold:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 28px rgba(198, 161, 91, 0.45);
+  transform: perspective(600px) translate3d(0, -3.5px, 12px) rotateX(2deg);
+  box-shadow: 0 10px 32px rgba(198, 161, 91, 0.45), 0 0 25px rgba(255, 241, 205, 0.35);
   background: linear-gradient(135deg, #F0D38A 0%, #D4AF67 50%, #B8913E 100%);
 }
 
@@ -234,7 +243,13 @@ body {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 16px;
+}
+
+@media (min-width: 480px) {
+  .container-luxury {
+    padding: 0 24px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -246,5 +261,118 @@ body {
 @media (min-width: 1200px) {
   .container-luxury {
     padding: 0 64px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN OPTIMIZATIONS (Mobile, Tablet, Laptop & Desktop)
+   Strictly preserving colors, typography, theme and 3D animations.
+   ========================================================================== */
+
+/* Universal media scaling & horizontal overflow shield */
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive Table Wrappers for Dashboards and Modals */
+.table-responsive-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* iOS Safari Zoom Prevention for Form Controls */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Laptop Navigation & Spacing Tuning (1024px - 1280px) */
+@media (min-width: 992px) and (max-width: 1240px) {
+  .desktop-nav {
+    gap: 14px !important;
+  }
+  .desktop-nav a {
+    font-size: 0.72rem !important;
+    letter-spacing: 0.12em !important;
+    padding: 6px 0 !important;
+  }
+  .desktop-cta-container {
+    gap: 8px !important;
+  }
+}
+
+/* Mobile & Tablet Specific Responsive Adaptations */
+@media (max-width: 768px) {
+  /* Touch target accessibility */
+  .btn-gold,
+  .btn-outline-gold {
+    min-height: 44px;
+    padding: 12px 20px;
+    font-size: 0.78rem;
+    max-width: 100%;
+  }
+
+  /* Portal & Dashboard Modal Responsive Layout */
+  .portal-layout-container {
+    flex-direction: column !important;
+  }
+  .portal-sidebar {
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(198, 161, 91, 0.16) !important;
+    padding: 12px 14px !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .portal-sidebar > div:first-child {
+    flex-direction: row !important;
+    width: 100% !important;
+    gap: 8px !important;
+  }
+  .portal-sidebar button {
+    white-space: nowrap !important;
+    width: auto !important;
+    padding: 8px 14px !important;
+    font-size: 0.74rem !important;
+  }
+  .portal-sidebar-shortcut {
+    display: none !important;
+  }
+  .portal-content {
+    padding: 18px 14px !important;
+  }
+
+  /* Booking Wizard Responsive Adjustments */
+  .booking-step-indicator {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 8px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Extra compact mobile padding for cards and modals */
+  .glass-panel {
+    padding: 18px 14px !important;
+  }
+  .hero-btn-group {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  .hero-btn-group button {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold,
+  .btn-gold:hover {
+    transform: none !important;
+    transition: none !important;
   }
 }

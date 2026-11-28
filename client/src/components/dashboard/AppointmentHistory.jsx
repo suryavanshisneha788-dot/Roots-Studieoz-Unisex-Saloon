@@ -70,7 +70,7 @@ export const AppointmentHistory = () => {
           APPOINTMENT ARCHIVE &amp; HISTORY
         </h3>
         <span style={{ fontSize: '0.78rem', color: '#8E887E' }}>
-          Complete record of your past and scheduled visits to ROOTS STUDIOS
+          Complete record of your past and scheduled visits to ROOTS STUDIEOZ
         </span>
       </div>
 
@@ -268,7 +268,7 @@ export const AppointmentHistory = () => {
 
                     <div>
                       <span style={{ color: '#8E887E', fontSize: '0.68rem', textTransform: 'uppercase' }}>Location</span>
-                      <div style={{ color: '#C6A15B', fontWeight: 600 }}>ROOTS STUDIOS &bull; Phaltan</div>
+                      <div style={{ color: '#C6A15B', fontWeight: 600 }}>ROOTS STUDIEOZ &bull; Phaltan</div>
                     </div>
 
                     <div>

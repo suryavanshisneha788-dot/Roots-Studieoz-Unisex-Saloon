@@ -105,26 +105,14 @@ export const Navbar = ({ onOpenDashboard }) => {
               <span
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: '1.2rem',
-                  letterSpacing: '0.22em',
+                  fontSize: 'clamp(0.95rem, 3.8vw, 1.2rem)',
+                  letterSpacing: '0.18em',
                   fontWeight: 700,
                   color: '#F8F6F0',
                   lineHeight: 1.1,
                 }}
               >
-                ROOTS <span style={{ color: '#C6A15B' }}>STUDIOS</span>
-              </span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.62rem',
-                  letterSpacing: '0.28em',
-                  color: '#A6A097',
-                  textTransform: 'uppercase',
-                  marginTop: '3px',
-                }}
-              >
-                UNISEX SALON &bull; PHALTAN
+                ROOTS <span style={{ color: '#C6A15B' }}>STUDIEOZ</span>
               </span>
             </div>
           </a>
@@ -187,7 +175,7 @@ export const Navbar = ({ onOpenDashboard }) => {
               alignItems: 'center',
               gap: '12px',
             }}
-            className="desktop-nav"
+            className="desktop-nav desktop-cta-container"
           >
             {onOpenDashboard && (
               <button
@@ -216,30 +204,33 @@ export const Navbar = ({ onOpenDashboard }) => {
             </a>
           </div>
 
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-            style={{
-              display: 'flex',
-              background: 'transparent',
-              border: '1px solid rgba(198, 161, 91, 0.3)',
-              borderRadius: '4px',
-              padding: '8px',
-              color: '#C6A15B',
-              cursor: 'pointer',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-            className="mobile-toggle"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile Header Quick Actions */}
+          <div className="mobile-header-actions" style={{ display: 'none', alignItems: 'center', gap: '8px' }}>
+            <a
+              href="#book"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('Book Appointment', '#book');
+              }}
+              className="btn-gold mobile-quick-book-btn"
+            >
+              <Sparkles size={13} />
+              <span>Book</span>
+            </a>
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle menu"
+              className="mobile-toggle"
+            >
+              {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Mobile Drawer Menu */}
       <div
+        className="mobile-drawer-menu"
         style={{
           position: 'fixed',
           top: 0,
@@ -355,8 +346,14 @@ export const Navbar = ({ onOpenDashboard }) => {
           .desktop-nav {
             display: flex !important;
           }
-          .mobile-toggle {
+          .mobile-toggle,
+          .mobile-header-actions {
             display: none !important;
+          }
+        }
+        @media (max-width: 991px) {
+          .mobile-header-actions {
+            display: flex !important;
           }
         }
       `}</style>

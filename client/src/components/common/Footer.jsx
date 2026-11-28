@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Sparkles } from 'lucide-react';
+import { MapPin, Sparkles, Phone } from 'lucide-react';
 
 export const Footer = ({ onOpenAdmin }) => {
   const navLinks = [
@@ -28,8 +28,9 @@ export const Footer = ({ onOpenAdmin }) => {
         position: 'relative',
       }}
     >
-      <div className="container-luxury">
+      <div className="container-luxury reveal-fade-up">
         <div
+          className="footer-content-wrap"
           style={{
             display: 'flex',
             flexDirection: 'column',
@@ -70,7 +71,7 @@ export const Footer = ({ onOpenAdmin }) => {
                 textTransform: 'uppercase',
               }}
             >
-              ROOTS <span style={{ color: '#C6A15B' }}>STUDIOS</span>
+              ROOTS <span style={{ color: '#C6A15B' }}>STUDIEOZ</span>
             </h3>
             <p
               style={{
@@ -82,27 +83,42 @@ export const Footer = ({ onOpenAdmin }) => {
                 marginTop: '6px',
               }}
             >
-              UNISEX SALON & BEAUTY STUDIO
+              UNISEX SALOON & BEAUTY STUDIO
             </p>
           </div>
 
           <div
             style={{
-              display: 'inline-flex',
+              display: 'flex',
               alignItems: 'center',
-              gap: '8px',
-              color: '#C6A15B',
-              fontFamily: 'var(--font-sans)',
-              fontSize: '0.85rem',
-              letterSpacing: '0.15em',
+              justifyContent: 'center',
+              gap: '20px',
+              flexWrap: 'wrap',
             }}
           >
-            <MapPin size={16} />
-            <span>PHALTAN, MAHARASHTRA, INDIA</span>
+            <a
+              href="https://maps.google.com/?q=Phaltan+Maharashtra+India"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                color: '#C6A15B',
+                fontFamily: 'var(--font-sans)',
+                fontSize: '0.85rem',
+                letterSpacing: '0.15em',
+                textDecoration: 'none',
+              }}
+            >
+              <MapPin size={16} />
+              <span>PHALTAN, MAHARASHTRA, INDIA</span>
+            </a>
           </div>
 
           {/* Quick Nav Links */}
           <div
+            className="footer-nav-links"
             style={{
               display: 'flex',
               flexWrap: 'wrap',
@@ -154,10 +170,10 @@ export const Footer = ({ onOpenAdmin }) => {
           }}
         >
           <div>
-            &copy; {new Date().getFullYear()} ROOTS STUDIOS. ALL RIGHTS RESERVED.
+            &copy; {new Date().getFullYear()} ROOTS STUDIEOZ. ALL RIGHTS RESERVED.
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <span>UNISEX SALON & BEAUTY STUDIO &bull; PHALTAN, MAHARASHTRA</span>
+            <span>UNISEX SALOON & BEAUTY STUDIO &bull; PHALTAN, MAHARASHTRA</span>
             {onOpenAdmin && (
               <button
                 type="button"

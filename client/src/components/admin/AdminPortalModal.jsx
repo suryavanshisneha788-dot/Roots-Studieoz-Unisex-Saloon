@@ -162,7 +162,7 @@ export const AdminPortalModal = ({ isOpen, onClose }) => {
                   color: '#F8F6F0',
                 }}
               >
-                ROOTS <span style={{ color: '#C6A15B' }}>STUDIOS</span>
+                ROOTS <span style={{ color: '#C6A15B' }}>STUDIEOZ</span>
               </span>
               <span
                 style={{
@@ -188,7 +188,7 @@ export const AdminPortalModal = ({ isOpen, onClose }) => {
                 marginTop: '1px',
               }}
             >
-              Salon Operations &bull; Phaltan, Maharashtra
+              Saloon Operations &bull; Phaltan, Maharashtra
             </div>
           </div>
         </div>
@@ -215,7 +215,7 @@ export const AdminPortalModal = ({ isOpen, onClose }) => {
                 }}
               >
                 <ShieldCheck size={15} style={{ color: '#4ADE80' }} />
-                <span style={{ fontWeight: 600, color: '#F8F6F0' }}>{admin.name || 'Salon Director'}</span>
+                <span style={{ fontWeight: 600, color: '#F8F6F0' }}>{admin.name || 'Saloon Director'}</span>
               </div>
 
               <button
@@ -297,9 +297,10 @@ export const AdminPortalModal = ({ isOpen, onClose }) => {
           <AdminAuth onLoginSuccess={(adminUser) => setAdmin(adminUser)} />
         </div>
       ) : (
-        <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+        <div className="portal-layout-container" style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
           {/* Left Sidebar */}
           <aside
+            className="portal-sidebar"
             style={{
               width: '240px',
               backgroundColor: '#0C0C0C',
@@ -312,7 +313,7 @@ export const AdminPortalModal = ({ isOpen, onClose }) => {
             }}
           >
             <div style={{ fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A8275', padding: '0 12px 10px', fontWeight: 600 }}>
-              Salon Operations
+              Saloon Operations
             </div>
 
             {navItems.map((item) => {
@@ -358,9 +359,9 @@ export const AdminPortalModal = ({ isOpen, onClose }) => {
               );
             })}
 
-            <div style={{ marginTop: 'auto', padding: '16px 12px', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
+            <div className="portal-sidebar-shortcut" style={{ marginTop: 'auto', padding: '16px 12px', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
               <div style={{ fontSize: '0.72rem', color: '#8A8275', lineHeight: 1.4 }}>
-                <strong>ROOTS STUDIOS</strong><br />
+                <strong>ROOTS STUDIEOZ</strong><br />
                 Phaltan, Maharashtra<br />
                 <span style={{ color: '#4ADE80' }}>&bull; MySQL Synchronized</span>
               </div>
@@ -369,6 +370,7 @@ export const AdminPortalModal = ({ isOpen, onClose }) => {
 
           {/* Right Main Scrollable View */}
           <main
+            className="portal-content"
             style={{
               flex: 1,
               overflowY: 'auto',

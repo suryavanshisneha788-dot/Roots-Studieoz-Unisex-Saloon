@@ -1,10 +1,14 @@
 import React, { useRef } from 'react';
 import { Sparkles, Compass, Calendar, MapPin, CheckCircle, ArrowDown } from 'lucide-react';
 import { ServiceCardItem } from './ServiceCardItem.jsx';
+import { useCinematicScroll } from '../../hooks/useCinematicScroll.js';
+import { CinematicImageFrame } from '../common/CinematicImageFrame.jsx';
 
 export const StudioCategorySection = ({ category, index }) => {
   const isEven = index % 2 === 0;
   const servicesGridRef = useRef(null);
+  const [textRef, isTextRevealed] = useCinematicScroll(0.12);
+  const [cardsRef, isCardsRevealed] = useCinematicScroll(0.1);
 
   const scrollToGrid = () => {
     if (servicesGridRef.current) {
@@ -28,7 +32,7 @@ export const StudioCategorySection = ({ category, index }) => {
       id={category.id}
       style={{
         backgroundColor: index % 2 === 1 ? '#0a0a0a' : '#080808',
-        padding: '110px 0 120px',
+        padding: '60px 0 65px',
         position: 'relative',
         borderTop: '1px solid rgba(198, 161, 91, 0.15)',
         overflow: 'hidden',
@@ -53,51 +57,35 @@ export const StudioCategorySection = ({ category, index }) => {
       />
 
       <div className="container-luxury" style={{ position: 'relative', zIndex: 5 }}>
-        
+
         {/* ===================================================================
             CATEGORY HERO & EDITORIAL SHOWCASE (2 Columns)
             =================================================================== */}
         <div
+          className="category-showcase-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '50px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+            gap: '40px',
             alignItems: 'center',
-            marginBottom: '70px',
+            marginBottom: '36px',
           }}
         >
           {/* Column 1: Image Showcase (alternates left/right on desktop) */}
           <div
+            className="reveal-slide-left category-hero-image-wrap"
             style={{
               order: isEven ? 1 : 2,
               position: 'relative',
             }}
           >
-            <div
-              style={{
-                position: 'relative',
-                borderRadius: '3px',
-                overflow: 'hidden',
-                border: '1px solid rgba(198, 161, 91, 0.28)',
-                boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8)',
-              }}
-              className="gold-border-glow"
+            <CinematicImageFrame
+              src={category.heroImage}
+              alt={`${category.title} ROOTS STUDIEOZ Phaltan`}
+              height="380px"
+              objectPosition={category.objectPosition || 'center'}
+              filter={category.id === 'makeup' || category.id === 'hair' ? 'brightness(0.96) contrast(1.05)' : 'brightness(0.88) contrast(1.08)'}
             >
-              <img
-                src={category.heroImage}
-                alt={`${category.title} ROOTS STUDIOS Phaltan`}
-                style={{
-                  width: '100%',
-                  height: '480px',
-                  objectFit: 'cover',
-                  objectPosition: category.objectPosition || 'center',
-                  display: 'block',
-                  filter: category.id === 'makeup' ? 'brightness(0.96) contrast(1.05)' : 'brightness(0.85) contrast(1.1)',
-                  transition: 'transform 0.6s ease',
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.04)')}
-                onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-              />
               <div
                 style={{
                   position: 'absolute',
@@ -114,6 +102,7 @@ export const StudioCategorySection = ({ category, index }) => {
                   bottom: '24px',
                   left: '24px',
                   right: '24px',
+                  zIndex: 4,
                 }}
               >
                 <div
@@ -142,7 +131,7 @@ export const StudioCategorySection = ({ category, index }) => {
                   {category.title}
                 </div>
               </div>
-            </div>
+            </CinematicImageFrame>
 
             {/* Corner Luxury Badge */}
             <div
@@ -157,6 +146,7 @@ export const StudioCategorySection = ({ category, index }) => {
                 borderRadius: '2px',
                 boxShadow: '0 12px 30px rgba(0, 0, 0, 0.8)',
                 display: 'none',
+                zIndex: 5,
               }}
               className="category-pill-badge"
             >
@@ -177,6 +167,8 @@ export const StudioCategorySection = ({ category, index }) => {
 
           {/* Column 2: Narrative & Studio Attributes */}
           <div
+            ref={textRef}
+            className={`reveal-fade-up ${isTextRevealed ? 'is-revealed' : ''}`}
             style={{
               order: isEven ? 2 : 1,
               display: 'flex',
@@ -208,6 +200,7 @@ export const StudioCategorySection = ({ category, index }) => {
               </div>
 
               <h2
+                className={`reveal-heading-3d ${isTextRevealed ? 'is-revealed' : ''}`}
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)',
@@ -252,6 +245,7 @@ export const StudioCategorySection = ({ category, index }) => {
 
             {/* Category Stats / Highlights */}
             <div
+              className="category-stats-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
@@ -291,6 +285,7 @@ export const StudioCategorySection = ({ category, index }) => {
 
             {/* Action Buttons */}
             <div
+              className="category-actions-group"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -325,13 +320,14 @@ export const StudioCategorySection = ({ category, index }) => {
             =================================================================== */}
         <div ref={servicesGridRef} style={{ paddingTop: '20px' }}>
           <div
+            className="reveal-fade-up"
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginBottom: '32px',
+              marginBottom: '20px',
               borderBottom: '1px solid rgba(198, 161, 91, 0.15)',
-              paddingBottom: '16px',
+              paddingBottom: '12px',
               flexWrap: 'wrap',
               gap: '12px',
             }}
@@ -377,21 +373,32 @@ export const StudioCategorySection = ({ category, index }) => {
             </div>
           </div>
 
-          {/* Cards Grid */}
+          {/* Cards Grid with 3D Staggered Entrance */}
           <div
+            ref={cardsRef}
+            className="category-services-grid"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '24px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+              gap: '18px',
+              perspective: '1000px',
+              transformStyle: 'preserve-3d',
             }}
           >
             {category.services.map((service, sIndex) => (
-              <ServiceCardItem
+              <div
                 key={sIndex}
-                service={service}
-                accentColor={category.accentColor}
-                onBookClick={handleBookClick}
-              />
+                className={`reveal-service-card-3d reveal-delay-${(sIndex % 8) + 1} ${isCardsRevealed ? 'is-revealed' : ''}`}
+                style={{
+                  height: '100%',
+                }}
+              >
+                <ServiceCardItem
+                  service={service}
+                  accentColor={category.accentColor}
+                  onBookClick={handleBookClick}
+                />
+              </div>
             ))}
           </div>
         </div>

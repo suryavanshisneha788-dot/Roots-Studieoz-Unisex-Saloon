@@ -22,12 +22,27 @@ export const Hero = () => {
   // Hover state for feature cards
   const [hoveredCard, setHoveredCard] = useState(null);
 
+  // Scroll parallax depth state
+  const [scrollY, setScrollY] = useState(0);
+
   useEffect(() => {
     // Initiate luxury cinematic entrance sequence immediately on mount
     const timer = setTimeout(() => {
       setIsLoaded(true);
     }, 60);
-    return () => clearTimeout(timer);
+
+    const handleScroll = () => {
+      // Hardware-optimized 3D vertical parallax tracking for Hero viewport
+      if (window.scrollY < window.innerHeight * 1.5) {
+        setScrollY(window.scrollY);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   // Smooth mouse move handler for 3D parallax
@@ -218,7 +233,7 @@ export const Hero = () => {
           backgroundRepeat: 'no-repeat',
           opacity: isLoaded ? 0.94 : 0.15,
           filter: 'brightness(0.96) contrast(1.08) saturate(1.06)',
-          transform: `scale(${isLoaded ? 1.03 : 1.08}) translate3d(${tilt.x * 0.35}px, ${tilt.y * 0.35}px, 0)`,
+          transform: `scale(${isLoaded ? 1.03 : 1.08}) translate3d(${tilt.x * 0.35}px, ${(tilt.y * 0.35) + (scrollY * 0.22)}px, 0)`,
           transition: 'opacity 1.4s ease-out, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
           pointerEvents: 'none',
           willChange: 'transform, opacity',
@@ -350,6 +365,7 @@ export const Hero = () => {
             - Cinematic reveal, 3D perspective tilt, metallic gold shine & beveled depth
            ==================================================================== */}
         <h1
+          className="hero-main-title"
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'clamp(2.8rem, 8vw, 6.2rem)',
@@ -475,6 +491,7 @@ export const Hero = () => {
 
         {/* Brand Subtitle */}
         <h2
+          className="hero-subtitle"
           style={{
             fontFamily: 'var(--font-sans)',
             fontSize: 'clamp(0.95rem, 2.4vw, 1.6rem)',
@@ -491,11 +508,12 @@ export const Hero = () => {
             textShadow: '0 2px 10px rgba(0, 0, 0, 0.8)',
           }}
         >
-          UNISEX SALON & BEAUTY STUDIO
+          UNISEX SALOON & BEAUTY STUDIO
         </h2>
 
         {/* Location Indicator with Animated Golden Flanking Lines */}
         <div
+          className="hero-location-bar"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -548,6 +566,7 @@ export const Hero = () => {
             Magnetic pull, 3D elevation, golden shimmer sweep & perimeter glow
            ==================================================================== */}
         <div
+          className="hero-btn-group"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -627,6 +646,7 @@ export const Hero = () => {
             Asynchronous 3D floating animation, soft golden icon glow & elevation
            ==================================================================== */}
         <div
+          className="hero-highlights-bar"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -650,7 +670,7 @@ export const Hero = () => {
         >
           {/* Card 1: Unisex Artistry */}
           <div
-            className="hero-card-float-1"
+            className="hero-card-float-1 hero-feature-card"
             onMouseEnter={() => setHoveredCard(1)}
             onMouseLeave={() => setHoveredCard(null)}
             style={{
@@ -712,7 +732,7 @@ export const Hero = () => {
 
           {/* Card 2: Bespoke Care */}
           <div
-            className="hero-card-float-2"
+            className="hero-card-float-2 hero-feature-card"
             onMouseEnter={() => setHoveredCard(2)}
             onMouseLeave={() => setHoveredCard(null)}
             style={{
@@ -774,7 +794,7 @@ export const Hero = () => {
 
           {/* Card 3: Phaltan Studio */}
           <div
-            className="hero-card-float-3"
+            className="hero-card-float-3 hero-feature-card"
             onMouseEnter={() => setHoveredCard(3)}
             onMouseLeave={() => setHoveredCard(null)}
             style={{

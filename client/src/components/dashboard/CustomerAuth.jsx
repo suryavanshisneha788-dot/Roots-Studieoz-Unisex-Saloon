@@ -87,7 +87,7 @@ export const CustomerAuth = ({ onAuthSuccess }) => {
       if (res && res.data && res.data.token) {
         localStorage.setItem('roots_customer_token', res.data.token);
         localStorage.setItem('roots_customer_data', JSON.stringify(res.data.customer));
-        setSuccessMessage('Account created successfully! Welcome to ROOTS STUDIOS.');
+        setSuccessMessage('Account created successfully! Welcome to ROOTS STUDIEOZ.');
         setTimeout(() => {
           onAuthSuccess(res.data.customer);
         }, 600);
@@ -106,7 +106,7 @@ export const CustomerAuth = ({ onAuthSuccess }) => {
     setMode('login');
     setFormData((prev) => ({
       ...prev,
-      emailOrPhone: 'guest@rootsstudios.in',
+      emailOrPhone: 'guest@rootsstudieoz.in',
       password: 'password123',
     }));
     setErrorMessage('');
@@ -285,7 +285,7 @@ export const CustomerAuth = ({ onAuthSuccess }) => {
                 name="emailOrPhone"
                 value={formData.emailOrPhone}
                 onChange={handleChange}
-                placeholder="guest@rootsstudios.in or 9876543210"
+                placeholder="guest@rootsstudieoz.in or 9876543210"
                 style={{
                   width: '100%',
                   padding: '12px 14px 12px 38px',

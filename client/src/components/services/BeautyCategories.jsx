@@ -4,7 +4,7 @@ import { StudioCategorySection } from './StudioCategorySection.jsx';
 
 export const BeautyCategories = () => {
   return (
-    <div id="beauty-studios">
+    <div id="services">
       {beautyCategoriesData.map((category, index) => (
         <StudioCategorySection
           key={category.id}

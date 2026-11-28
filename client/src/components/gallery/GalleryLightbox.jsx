@@ -63,7 +63,7 @@ export const GalleryLightbox = ({
               fontWeight: 700,
             }}
           >
-            ROOTS STUDIOS <span style={{ color: '#C6A15B' }}>GALLERY</span>
+            ROOTS STUDIEOZ <span style={{ color: '#C6A15B' }}>GALLERY</span>
           </span>
         </div>
 
@@ -173,10 +173,8 @@ export const GalleryLightbox = ({
             src={currentItem.image}
             alt={currentItem.title}
             onError={(e) => {
-              if (currentItem.id === 4) {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = 'https://images.unsplash.com/photo-1761718209835-c8586b7dcac0?auto=format&fit=crop&w=1200&q=85';
-              }
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85';
             }}
             style={{
               maxWidth: '100%',
@@ -263,7 +261,7 @@ export const GalleryLightbox = ({
             letterSpacing: '0.02em',
           }}
         >
-          {currentItem.subtitle} &bull; <span style={{ color: '#C6A15B' }}>ROOTS STUDIOS, Phaltan</span>
+          {currentItem.subtitle} &bull; <span style={{ color: '#C6A15B' }}>ROOTS STUDIEOZ, Phaltan</span>
         </p>
       </div>
     </div>

@@ -42,8 +42,8 @@ export const authenticateAdmin = async ({ email, password }) => {
 
   const cleanEmail = email.trim().toLowerCase();
 
-  // 1. Check default credentials
-  if (cleanEmail === DEFAULT_ADMIN_EMAIL.toLowerCase() && password === DEFAULT_ADMIN_PASSWORD) {
+  // 1. Check default credentials (supports both rootsstudieoz.in and rootsstudios.in)
+  if ((cleanEmail === DEFAULT_ADMIN_EMAIL.toLowerCase() || cleanEmail === 'admin@rootsstudieoz.in') && password === DEFAULT_ADMIN_PASSWORD) {
     const adminUser = {
       id: 1,
       name: DEFAULT_ADMIN_NAME,

@@ -313,7 +313,7 @@ export const createPaymentOrder = async ({ bookingReference, paymentMethod }) =>
       amount: price,
       currency: 'INR',
       status: 'pay_at_studio',
-      message: 'Payment registered to be collected at ROOTS STUDIOS studio.',
+      message: 'Payment registered to be collected at ROOTS STUDIEOZ studio.',
     };
   }
 
@@ -430,7 +430,7 @@ export const verifyPaymentSignature = async ({
     // Check appointment
     const [appRows] = await connection.query('SELECT * FROM appointments WHERE booking_reference = ? LIMIT 1', [bookingReference]);
     const app = appRows[0] || {};
-    const serviceName = app.service_name || 'Salon Experience';
+    const serviceName = app.service_name || 'Saloon Experience';
     const price = await fetchServicePriceFromDb(serviceName);
 
     // Insert or update payment record
@@ -495,7 +495,7 @@ export const verifyPaymentSignature = async ({
       app = await fetchAppointmentByReference(bookingReference);
     } catch (e) {}
 
-    const serviceName = app ? (app.service_name || app.serviceName) : 'Salon Experience';
+    const serviceName = app ? (app.service_name || app.serviceName) : 'Saloon Experience';
     const price = await fetchServicePriceFromDb(serviceName);
 
     const fallbackRecord = {
@@ -643,7 +643,7 @@ export const fetchAllPaymentsAdmin = async (filters = {}) => {
     customerName: p.customerName || p.customer_name || 'Valued Guest',
     customerPhone: p.customerPhone || p.customer_phone || '',
     customerEmail: p.customerEmail || p.customer_email || '',
-    serviceName: p.serviceName || p.service_name || 'Salon Experience',
+    serviceName: p.serviceName || p.service_name || 'Saloon Experience',
     stylistName: p.stylistName || p.stylist_name || 'Studio Specialist',
     createdAt: p.createdAt || p.created_at || p.paidAt || new Date().toISOString(),
     paidAt: p.paidAt || p.paid_at || null,

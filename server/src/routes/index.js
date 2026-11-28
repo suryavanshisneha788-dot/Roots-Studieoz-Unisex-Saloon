@@ -12,7 +12,7 @@ const router = Router();
 router.get('/health', (req, res) => {
   res.status(200).json({
     success: true,
-    message: 'ROOTS STUDIOS API is healthy and operational',
+    message: 'ROOTS STUDIEOZ API is healthy and operational',
     timestamp: new Date().toISOString(),
   });
 });

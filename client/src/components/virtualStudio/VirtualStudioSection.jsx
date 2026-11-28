@@ -4,10 +4,13 @@ import { HairMakeoverStudio } from './HairMakeoverStudio.jsx';
 import { SkinBeautyStudio } from './SkinBeautyStudio.jsx';
 import { NailArtStudio } from './NailArtStudio.jsx';
 import { MakeupLooksStudio } from './MakeupLooksStudio.jsx';
+import { useCinematicScroll } from '../../hooks/useCinematicScroll.js';
 
 export const VirtualStudioSection = () => {
   const [activeTab, setActiveTab] = useState('hair');
   const [discoveredLook, setDiscoveredLook] = useState(null);
+  const [headerRef, isHeaderRevealed] = useCinematicScroll(0.12);
+  const [studioRef, isStudioRevealed] = useCinematicScroll(0.12);
 
   const tabs = [
     { id: 'hair', label: 'HAIR MAKEOVER', icon: <Scissors size={18} /> },
@@ -31,7 +34,7 @@ export const VirtualStudioSection = () => {
       id="virtual-studio"
       style={{
         backgroundColor: '#060606',
-        padding: '120px 0 130px',
+        padding: '65px 0 75px',
         position: 'relative',
         borderTop: '1px solid rgba(198, 161, 91, 0.18)',
         borderBottom: '1px solid rgba(198, 161, 91, 0.18)',
@@ -56,7 +59,11 @@ export const VirtualStudioSection = () => {
       <div className="container-luxury" style={{ position: 'relative', zIndex: 10 }}>
         
         {/* Section Header */}
-        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 60px' }}>
+        <div
+          ref={headerRef}
+          className={`reveal-fade-up ${isHeaderRevealed ? 'is-revealed' : ''}`}
+          style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 32px' }}
+        >
           <div
             style={{
               display: 'inline-flex',
@@ -98,26 +105,28 @@ export const VirtualStudioSection = () => {
               letterSpacing: '0.03em',
             }}
           >
-            Explore our curated lookbooks, experiment with hair silhouettes and tones, discover advanced skincare rituals, and curate your personalized beauty aesthetic before visiting ROOTS STUDIOS in Phaltan.
+            Explore our curated lookbooks, experiment with hair silhouettes and tones, discover advanced skincare rituals, and curate your personalized beauty aesthetic before visiting ROOTS STUDIEOZ in Phaltan.
           </p>
         </div>
 
         {/* Studio Discovery Navigation Tabs */}
         <div
+          className="virtual-studio-tabs"
           style={{
             display: 'flex',
             justifyContent: 'center',
             flexWrap: 'wrap',
             gap: '12px',
-            marginBottom: '60px',
+            marginBottom: '32px',
           }}
         >
-          {tabs.map((tab) => {
+          {tabs.map((tab, tIdx) => {
             const isSelected = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
+                className={`reveal-zoom-in reveal-delay-${tIdx + 1}`}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -145,7 +154,7 @@ export const VirtualStudioSection = () => {
         </div>
 
         {/* Active Studio Viewport */}
-        <div>
+        <div ref={studioRef} className={`reveal-zoom-in ${isStudioRevealed ? 'is-revealed' : ''}`}>
           {activeTab === 'hair' && <HairMakeoverStudio onDiscoverLook={handleDiscoverLook} />}
           {activeTab === 'skin' && <SkinBeautyStudio onDiscoverLook={handleDiscoverLook} />}
           {activeTab === 'nails' && <NailArtStudio onDiscoverLook={handleDiscoverLook} />}
@@ -273,7 +282,7 @@ export const VirtualStudioSection = () => {
                 marginBottom: '28px',
               }}
             >
-              Our master stylists and estheticians at ROOTS STUDIOS in Phaltan bring your personalized aesthetic to life through dedicated one-on-one consultation.
+              Our master stylists and estheticians at ROOTS STUDIEOZ in Phaltan bring your personalized aesthetic to life through dedicated one-on-one consultation.
             </p>
 
             <div

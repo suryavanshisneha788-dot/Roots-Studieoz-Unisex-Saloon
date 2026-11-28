@@ -13,7 +13,7 @@ export const login = async (req, res, next) => {
     const result = await adminService.authenticateAdmin({ email, password });
     res.status(200).json({
       success: true,
-      message: 'Welcome to ROOTS STUDIOS Atelier Console',
+      message: 'Welcome to ROOTS STUDIEOZ Atelier Console',
       data: result,
     });
   } catch (error) {
@@ -147,7 +147,7 @@ export const createService = async (req, res, next) => {
     const newService = await salonService.addService(req.body);
     res.status(201).json({
       success: true,
-      message: 'New salon service created successfully',
+      message: 'New saloon service created successfully',
       data: newService,
     });
   } catch (error) {

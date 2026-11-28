@@ -303,7 +303,7 @@ export const AdminCustomers = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
               <div>
                 <span style={{ fontSize: '0.72rem', letterSpacing: '0.2em', color: '#C6A15B', textTransform: 'uppercase' }}>
-                  Client Dossier &bull; ROOTS STUDIOS
+                  Client Dossier &bull; ROOTS STUDIEOZ
                 </span>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: '#F8F6F0', marginTop: '2px' }}>
                   {selectedCustomer.name}

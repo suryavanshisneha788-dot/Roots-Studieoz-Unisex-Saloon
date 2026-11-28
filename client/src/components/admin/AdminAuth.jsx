@@ -3,7 +3,7 @@ import { ShieldCheck, Lock, Mail, Eye, EyeOff, Sparkles, KeyRound } from 'lucide
 import { adminApi } from '../../services/api.js';
 
 export const AdminAuth = ({ onLoginSuccess }) => {
-  const [email, setEmail] = useState('admin@rootsstudios.in');
+  const [email, setEmail] = useState('admin@rootsstudieoz.in');
   const [password, setPassword] = useState('Admin@Roots2026');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -33,7 +33,7 @@ export const AdminAuth = ({ onLoginSuccess }) => {
   };
 
   const handleFillDemo = () => {
-    setEmail('admin@rootsstudios.in');
+    setEmail('admin@rootsstudieoz.in');
     setPassword('Admin@Roots2026');
     setError(null);
   };
@@ -80,7 +80,7 @@ export const AdminAuth = ({ onLoginSuccess }) => {
             fontWeight: 600,
           }}
         >
-          Salon Operations & Security
+          Saloon Operations & Security
         </span>
         <h2
           style={{
@@ -103,7 +103,7 @@ export const AdminAuth = ({ onLoginSuccess }) => {
             lineHeight: 1.4,
           }}
         >
-          Restricted access for salon directors, managers, and operational staff.
+          Restricted access for saloon directors, managers, and operational staff.
         </p>
       </div>
 
@@ -155,7 +155,7 @@ export const AdminAuth = ({ onLoginSuccess }) => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              placeholder="admin@rootsstudios.in"
+              placeholder="admin@rootsstudieoz.in"
               style={{
                 width: '100%',
                 padding: '12px 14px 12px 38px',
@@ -309,7 +309,7 @@ export const AdminAuth = ({ onLoginSuccess }) => {
           </button>
         </div>
         <div style={{ marginTop: '6px', color: '#A6A097', fontFamily: 'monospace' }}>
-          Email: <span style={{ color: '#F8F6F0' }}>admin@rootsstudios.in</span>
+          Email: <span style={{ color: '#F8F6F0' }}>admin@rootsstudieoz.in</span>
           <br />
           Password: <span style={{ color: '#F8F6F0' }}>Admin@Roots2026</span>
         </div>

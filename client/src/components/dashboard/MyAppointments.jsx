@@ -93,7 +93,7 @@ export const MyAppointments = ({ onBookNew }) => {
             ACTIVE &amp; UPCOMING SESSIONS
           </h3>
           <span style={{ fontSize: '0.78rem', color: '#8E887E' }}>
-            Confirmed atelier bookings at ROOTS STUDIOS, Phaltan
+            Confirmed atelier bookings at ROOTS STUDIEOZ, Phaltan
           </span>
         </div>
 
@@ -250,7 +250,7 @@ export const MyAppointments = ({ onBookNew }) => {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#8E887E', fontSize: '0.72rem', marginTop: '2px' }}>
                     <MapPin size={12} />
-                    <span>ROOTS STUDIOS &bull; Phaltan</span>
+                    <span>ROOTS STUDIEOZ &bull; Phaltan</span>
                   </div>
                 </div>
 
@@ -407,7 +407,7 @@ export const MyAppointments = ({ onBookNew }) => {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#8E887E', fontSize: '0.78rem', marginBottom: '24px' }}>
               <MapPin size={14} color="#C6A15B" />
-              <span>Location: ROOTS STUDIOS Atelier &bull; Phaltan, Maharashtra, India</span>
+              <span>Location: ROOTS STUDIEOZ Atelier &bull; Phaltan, Maharashtra, India</span>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>

@@ -47,7 +47,7 @@ export const AdminAnalytics = () => {
     if (!analytics) return;
 
     let csvContent = 'data:text/csv;charset=utf-8,';
-    csvContent += 'ROOTS STUDIOS - Salon Business Intelligence Report\n';
+    csvContent += 'ROOTS STUDIEOZ - Saloon Business Intelligence Report\n';
     csvContent += `Generated On: ${new Date().toISOString()}\n\n`;
 
     // 1. Daily Trend
@@ -58,7 +58,7 @@ export const AdminAnalytics = () => {
 
     csvContent += '\nPopular Services,Category,Bookings,Revenue (INR)\n';
     analytics.popularServices.forEach((s) => {
-      csvContent += `"${s.name}","${s.category || 'Salon'}",${s.bookings},${s.revenue}\n`;
+      csvContent += `"${s.name}","${s.category || 'Saloon'}",${s.bookings},${s.revenue}\n`;
     });
 
     csvContent += '\nStylist Performance,Discipline,Title,Assigned,Completed,Revenue Generated (INR)\n';
@@ -69,7 +69,7 @@ export const AdminAnalytics = () => {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `roots_studios_analytics_${Date.now()}.csv`);
+    link.setAttribute('download', `roots_studieoz_analytics_${Date.now()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -120,7 +120,7 @@ export const AdminAnalytics = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', color: '#F8F6F0', fontWeight: 700 }}>
-            Reports & Salon Business Analytics
+            Reports & Saloon Business Analytics
           </h2>
           <p style={{ fontSize: '0.8rem', color: '#A6A097', marginTop: '2px' }}>
             Daily revenue trajectories, service discipline velocity, specialist efficiency and payment channel distribution.

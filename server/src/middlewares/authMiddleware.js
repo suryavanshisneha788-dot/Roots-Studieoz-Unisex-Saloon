@@ -48,7 +48,7 @@ export const requireAdminAuth = (req, res, next) => {
   if (!admin || admin.role !== 'admin') {
     return res.status(403).json({
       success: false,
-      message: 'Forbidden. You do not possess administrator credentials to access salon operations.',
+      message: 'Forbidden. You do not possess administrator credentials to access saloon operations.',
     });
   }
 

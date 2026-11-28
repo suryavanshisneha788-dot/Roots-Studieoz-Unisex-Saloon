@@ -1,0 +1,350 @@
+/* ==========================================================================
+   ROOTS STUDIOS – CINEMATIC 3D SCROLL & GOLDEN LIGHT ANIMATIONS
+   Sophisticated, hardware-accelerated animations inspired by luxury atelier reels.
+   Strictly non-destructive, scoped, and respects reduced-motion preferences.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. FADE-UP ANIMATION (Headings, Subtitles, Text & Narrative Blocks)
+   Smooth gradual reveal from bottom to top with elegant cubic-bezier easing.
+   ========================================================================== */
+.reveal-fade-up,
+.cinematic-reveal {
+  opacity: 0;
+  transform: perspective(1000px) translateY(38px);
+  transform-origin: center bottom;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-fade-up.is-revealed,
+.cinematic-reveal.is-revealed {
+  opacity: 1;
+  transform: perspective(1000px) translateY(0);
+}
+
+/* ==========================================================================
+   1B. 3D PERSPECTIVE HEADING & FEATURE CARD REVEAL
+   From opacity: 0, translateY(40px), rotateX(12deg) to opacity: 1, translateY(0), rotateX(0deg)
+   inside a perspective(1000px) container.
+   ========================================================================== */
+.reveal-heading-3d,
+.reveal-card-3d {
+  opacity: 0;
+  transform: perspective(1000px) translateY(40px) rotateX(12deg);
+  transform-origin: center bottom;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  will-change: opacity, transform;
+  transform-style: preserve-3d;
+}
+
+.reveal-heading-3d.is-revealed,
+.reveal-card-3d.is-revealed {
+  opacity: 1;
+  transform: perspective(1000px) translateY(0) rotateX(0deg);
+}
+
+/* ==========================================================================
+   1C. 3D SERVICE GRID CARD STAGGERED ENTRANCE
+   From translateZ(-40px) and subtle rotateY(-6deg) to translateZ(0) and rotateY(0deg)
+   inside perspective(1000px).
+   ========================================================================== */
+.reveal-service-card-3d {
+  opacity: 0;
+  transform: perspective(1000px) translateZ(-40px) rotateY(-6deg);
+  transform-origin: center center;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+  transform-style: preserve-3d;
+}
+
+.reveal-service-card-3d.is-revealed {
+  opacity: 1;
+  transform: perspective(1000px) translateZ(0) rotateY(0deg);
+}
+
+/* ==========================================================================
+   2. SLIDE-IN-LEFT ANIMATION (Images, Showcase Frames, Banners & Panels)
+   Enters naturally from the left side while maintaining exact layout geometry.
+   ========================================================================== */
+.reveal-slide-left {
+  opacity: 0;
+  transform: perspective(1000px) translateX(-42px);
+  transform-origin: left center;
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-slide-left.is-revealed {
+  opacity: 1;
+  transform: perspective(1000px) translateX(0);
+}
+
+/* ==========================================================================
+   3. ZOOM-IN ANIMATION (Service Cards, Gallery Items, Product Cards & Tabs)
+   Starts slightly smaller (scale 0.92) and smoothly reaches normal scale (1).
+   ========================================================================== */
+.reveal-zoom-in,
+.cinematic-card-stagger,
+.cinematic-gallery-card {
+  opacity: 0;
+  transform: perspective(1000px) scale(0.92);
+  transform-origin: center center;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  will-change: opacity, transform;
+  transform-style: preserve-3d;
+}
+
+.reveal-zoom-in.is-revealed,
+.cinematic-card-stagger.is-revealed,
+.cinematic-gallery-card.is-revealed {
+  opacity: 1;
+  transform: perspective(1000px) scale(1);
+}
+
+.reveal-zoom-in.is-revealed:hover,
+.cinematic-card-stagger.is-revealed:hover,
+.cinematic-gallery-card.is-revealed:hover {
+  transform: perspective(1000px) scale(1.02) translateY(-4px);
+  border-color: rgba(198, 161, 91, 0.5) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85), 0 0 25px rgba(198, 161, 91, 0.2) !important;
+}
+
+/* ==========================================================================
+   4. SUBTLE STAGGERED TIMING DELAYS (Multi-card & Collection Grids)
+   ========================================================================== */
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+.reveal-delay-6 { transition-delay: 0.48s; }
+.reveal-delay-7 { transition-delay: 0.56s; }
+.reveal-delay-8 { transition-delay: 0.64s; }
+
+.cinematic-stagger-1 { transition-delay: 0.12s; }
+.cinematic-stagger-2 { transition-delay: 0.24s; }
+.cinematic-stagger-3 { transition-delay: 0.36s; }
+.cinematic-stagger-4 { transition-delay: 0.48s; }
+.cinematic-stagger-5 { transition-delay: 0.60s; }
+
+/* ==========================================================================
+   5. CINEMATIC GOLDEN LIGHT SHEEN SWEEP (Across Images)
+   ========================================================================== */
+@keyframes cinematicGoldSheen {
+  0% {
+    transform: translate3d(-180%, 0, 0) rotate(25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.cinematic-sheen-active {
+  animation: cinematicGoldSheen 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   6. TRAVELING GOLDEN BORDER BEAM (Around Image Perimeter)
+   ========================================================================== */
+@keyframes travelingBorderRay {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.cinematic-border-beam-container {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.cinematic-border-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(198, 161, 91, 0.2) 20%, #FFF4D0 50%, #C6A15B 80%, transparent 100%);
+  animation: travelingBorderRay 3.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   7. FLOWING GOLDEN LIGHT LINE & STAR PULSE (Section Dividers)
+   ========================================================================== */
+@keyframes flowingDividerPulse {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes goldStarBreathing {
+  0%, 100% {
+    transform: scale(0.9) rotate(0deg);
+    opacity: 0.65;
+    filter: drop-shadow(0 0 4px rgba(198, 161, 91, 0.4));
+  }
+  50% {
+    transform: scale(1.15) rotate(45deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(198, 161, 91, 0.9));
+  }
+}
+
+.flowing-light-beam {
+  animation: flowingDividerPulse 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.gold-star-pulse {
+  animation: goldStarBreathing 4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   8. LUXURY IMAGE WRAPPER & HOVER EFFECTS
+   ========================================================================== */
+.cinematic-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: #080808;
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.cinematic-image-wrapper.is-revealed img {
+  filter: brightness(0.96) contrast(1.05);
+}
+
+.cinematic-image-wrapper img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.cinematic-image-wrapper:hover img {
+  transform: scale(1.035);
+}
+
+.cinematic-image-wrapper:hover {
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 32px rgba(198, 161, 91, 0.24);
+  border-color: rgba(198, 161, 91, 0.5) !important;
+}
+
+/* 3D Card Hover Depth & Perspective */
+.cinematic-card-3d,
+.reveal-card-3d,
+.reveal-service-card-3d {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+}
+
+.cinematic-card-3d:hover,
+.reveal-card-3d:hover {
+  transform: translateY(-6px) perspective(900px) rotateX(1.8deg) rotateY(-0.5deg) scale(1.012);
+  border-color: rgba(198, 161, 91, 0.5) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.88), 0 0 28px rgba(198, 161, 91, 0.22) !important;
+}
+
+/* Gallery Showcase Image 3D Hover & Lighting */
+.gallery-responsive-grid > div {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.gallery-responsive-grid > div:hover {
+  transform: perspective(1000px) translateY(-5px) scale(1.018);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(198, 161, 91, 0.25) !important;
+  border-color: rgba(198, 161, 91, 0.6) !important;
+}
+
+.gallery-responsive-grid > div img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.gallery-responsive-grid > div:hover img {
+  transform: scale(1.04);
+  filter: brightness(1.02) contrast(1.08) !important;
+}
+
+/* Button Luxury Micro-Interactions */
+.btn-gold {
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+.btn-gold:hover {
+  transform: perspective(600px) translateY(-3px) translateZ(8px) scale(1.02);
+  box-shadow: 0 12px 36px rgba(198, 161, 91, 0.45), 0 0 25px rgba(255, 241, 205, 0.32);
+}
+
+.btn-outline-gold {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+  transform: translateY(-2.5px) scale(1.015);
+  border-color: #E5C77A !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(198, 161, 91, 0.28) !important;
+}
+
+/* Touch Device Optimization: prevent sticky hover states */
+@media (hover: none) {
+  .cinematic-card-3d:hover,
+  .reveal-card-3d:hover,
+  .gallery-responsive-grid > div:hover,
+  .btn-gold:hover,
+  .btn-outline-gold:hover {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   9. REDUCED MOTION ACCESSIBILITY (Zero Animation on Preference)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-fade-up,
+  .reveal-heading-3d,
+  .reveal-card-3d,
+  .reveal-service-card-3d,
+  .reveal-slide-left,
+  .reveal-zoom-in,
+  .cinematic-reveal,
+  .cinematic-card-stagger,
+  .cinematic-gallery-card,
+  .cinematic-card-3d,
+  .cinematic-sheen-active,
+  .flowing-light-beam,
+  .gold-star-pulse,
+  .cinematic-border-beam {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}

@@ -159,7 +159,7 @@ export const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => 
           key: orderData.keyId || 'rzp_test_RootsStudiosPhaltan',
           amount: orderData.amountInPaise || orderData.amount * 100,
           currency: 'INR',
-          name: 'ROOTS STUDIOS',
+          name: 'ROOTS STUDIEOZ',
           description: `${serviceName} Atelier Reservation`,
           order_id: orderData.orderId.startsWith('order_mock_') ? undefined : orderData.orderId,
           prefill: {
@@ -284,7 +284,7 @@ export const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => 
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Payment Receipt – ROOTS STUDIOS (${paymentResult.transactionReference})</title>
+  <title>Payment Receipt – ROOTS STUDIEOZ (${paymentResult.transactionReference})</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap');
     body {
@@ -398,8 +398,8 @@ export const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => 
 <body>
   <div class="receipt-container">
     <div class="header">
-      <div class="brand-title">ROOTS STUDIOS</div>
-      <div class="brand-sub">UNISEX SALON &amp; BEAUTY STUDIO &bull; PHALTAN, MAHARASHTRA</div>
+      <div class="brand-title">ROOTS STUDIEOZ</div>
+      <div class="brand-sub">UNISEX SALOON &amp; BEAUTY STUDIO &bull; PHALTAN, MAHARASHTRA</div>
       <div class="badge">${paymentResult.paymentStatus === 'paid' ? 'OFFICIAL PAYMENT RECEIPT – VERIFIED' : 'CASH AT STUDIO RESERVATION'}</div>
     </div>
 
@@ -464,7 +464,7 @@ export const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => 
     </div>
 
     <div class="footer">
-      <strong>ROOTS STUDIOS ATELIER</strong><br/>
+      <strong>ROOTS STUDIEOZ ATELIER</strong><br/>
       Phaltan, Maharashtra, India<br/>
       Thank you for reserving your luxury beauty experience. Please present this voucher upon arrival.
     </div>
@@ -552,7 +552,7 @@ export const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => 
                   textTransform: 'uppercase',
                 }}
               >
-                ROOTS STUDIOS &bull; LUXURY CHECKOUT
+                ROOTS STUDIEOZ &bull; LUXURY CHECKOUT
               </div>
               <div style={{ fontFamily: 'var(--font-sans)', color: '#8E887E', fontSize: '0.7rem', letterSpacing: '0.12em' }}>
                 ENCRYPTED 256-BIT SECURE PAYMENT GATEWAY
@@ -688,7 +688,7 @@ export const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => 
                   STEP 3 &bull; SELECT PAYMENT METHOD
                 </span>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '12px' }}>
                   
                   {/* Option 1: UPI */}
                   <div
@@ -809,7 +809,7 @@ export const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => 
                     </div>
                     <div style={{ flex: 1 }}>
                       <div style={{ color: '#F8F6F0', fontWeight: 600, fontSize: '0.9rem' }}>Cash at Studio</div>
-                      <div style={{ color: '#8E887E', fontSize: '0.74rem' }}>Pay at ROOTS STUDIOS studio, Phaltan</div>
+                      <div style={{ color: '#8E887E', fontSize: '0.74rem' }}>Pay at ROOTS STUDIEOZ studio, Phaltan</div>
                     </div>
                     <div
                       style={{
@@ -994,7 +994,7 @@ export const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => 
                 </div>
                 <div>
                   <span style={{ color: '#8E887E', fontSize: '0.7rem', textTransform: 'uppercase' }}>Location:</span>
-                  <div style={{ color: '#C6A15B', fontWeight: 600 }}>ROOTS STUDIOS, Phaltan</div>
+                  <div style={{ color: '#C6A15B', fontWeight: 600 }}>ROOTS STUDIEOZ, Phaltan</div>
                 </div>
               </div>
 

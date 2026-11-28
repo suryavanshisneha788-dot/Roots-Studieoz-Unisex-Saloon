@@ -14,10 +14,11 @@ export const ServiceCardItem = ({ service, accentColor = '#C6A15B', onBookClick 
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = -((y - centerY) / centerY) * 8;
-    const rotateY = ((x - centerX) / centerX) * 8;
+    // Smooth 3D tilt clamped to maximum 6 degrees
+    const rotateX = Math.max(-6, Math.min(6, -((y - centerY) / centerY) * 6));
+    const rotateY = Math.max(-6, Math.min(6, ((x - centerX) / centerX) * 6));
 
-    setTransform(`perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`);
+    setTransform(`perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(0, -5px, 12px)`);
     setGlare({
       x: (x / rect.width) * 100,
       y: (y / rect.height) * 100,
@@ -26,7 +27,7 @@ export const ServiceCardItem = ({ service, accentColor = '#C6A15B', onBookClick 
   };
 
   const handleMouseLeave = () => {
-    setTransform('perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
+    setTransform('perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
     setGlare({ x: 50, y: 50, opacity: 0 });
   };
 
@@ -40,18 +41,21 @@ export const ServiceCardItem = ({ service, accentColor = '#C6A15B', onBookClick 
         backgroundColor: '#121212',
         border: '1px solid rgba(198, 161, 91, 0.2)',
         borderRadius: '3px',
-        padding: '28px 24px',
+        padding: '22px 20px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        minHeight: '220px',
+        minHeight: '190px',
         transform,
-        transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease',
-        boxShadow: '0 12px 30px rgba(0, 0, 0, 0.65)',
+        transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease',
+        boxShadow: glare.opacity > 0
+          ? '0 18px 42px rgba(0, 0, 0, 0.85), 0 0 24px rgba(198, 161, 91, 0.2)'
+          : '0 12px 30px rgba(0, 0, 0, 0.65)',
         cursor: 'default',
         overflow: 'hidden',
+        transformStyle: 'preserve-3d',
       }}
-      className="gold-border-glow"
+      className="service-card-item gold-border-glow"
     >
       {/* Dynamic 3D Glare Filter */}
       <div
@@ -62,6 +66,24 @@ export const ServiceCardItem = ({ service, accentColor = '#C6A15B', onBookClick 
           pointerEvents: 'none',
           mixBlendMode: 'overlay',
           transition: 'opacity 0.2s ease',
+        }}
+      />
+
+      {/* Subtle Champagne-Gold Border Spotlight */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: -1,
+          borderRadius: 'inherit',
+          padding: '1px',
+          background: glare.opacity > 0
+            ? `radial-gradient(280px circle at ${glare.x}% ${glare.y}%, rgba(229, 199, 122, 0.65) 0%, rgba(198, 161, 91, 0.2) 50%, transparent 80%)`
+            : 'transparent',
+          pointerEvents: 'none',
+          WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+          WebkitMaskComposite: 'xor',
+          maskComposite: 'exclude',
+          transition: 'opacity 0.25s ease',
         }}
       />
 
@@ -96,6 +118,7 @@ export const ServiceCardItem = ({ service, accentColor = '#C6A15B', onBookClick 
 
         {/* Service Title */}
         <h4
+          className="service-card-title"
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: '1.25rem',
@@ -112,6 +135,7 @@ export const ServiceCardItem = ({ service, accentColor = '#C6A15B', onBookClick 
 
         {/* Service Description */}
         <p
+          className="service-card-desc"
           style={{
             fontFamily: 'var(--font-sans)',
             fontSize: '0.84rem',
@@ -130,8 +154,8 @@ export const ServiceCardItem = ({ service, accentColor = '#C6A15B', onBookClick 
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          marginTop: '20px',
-          paddingTop: '14px',
+          marginTop: '14px',
+          paddingTop: '10px',
           borderTop: '1px solid rgba(255, 255, 255, 0.06)',
         }}
       >

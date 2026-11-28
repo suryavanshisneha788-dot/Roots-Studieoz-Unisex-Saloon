@@ -33,7 +33,7 @@ export const DashboardOverview = ({ metrics, customer, onNavigateTab, onBookNew 
     {
       title: 'Total Reservations',
       value: m.totalAppointments,
-      subtitle: 'All-time salon experiences',
+      subtitle: 'All-time saloon experiences',
       icon: <Calendar size={20} color="#C6A15B" />,
       accent: '#C6A15B',
     },

@@ -5,15 +5,19 @@ import { AboutSection } from './components/about/AboutSection.jsx';
 import { BeautyCategories } from './components/services/BeautyCategories.jsx';
 import { VirtualStudioSection } from './components/virtualStudio/VirtualStudioSection.jsx';
 import { GallerySection } from './components/gallery/GallerySection.jsx';
-import { CategoryCards } from './components/categories/CategoryCards.jsx';
 import { BookingWizard } from './components/booking/BookingWizard.jsx';
 import { Footer } from './components/common/Footer.jsx';
+import { CinematicGoldDivider } from './components/common/CinematicGoldDivider.jsx';
 import { CustomerPortalModal } from './components/dashboard/CustomerPortalModal.jsx';
 import { AdminPortalModal } from './components/admin/AdminPortalModal.jsx';
+import { useGlobalScrollReveal } from './hooks/useGlobalScrollReveal.js';
 
 export default function App() {
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
+
+  // Initialize luxury 3D scroll-reveal animations across all sections
+  useGlobalScrollReveal();
 
   useEffect(() => {
     const handleHash = () => {
@@ -31,11 +35,15 @@ export default function App() {
       <Navbar onOpenDashboard={() => setIsDashboardOpen(true)} />
       <main>
         <Hero />
+        <CinematicGoldDivider />
         <AboutSection />
+        <CinematicGoldDivider />
         <BeautyCategories />
+        <CinematicGoldDivider />
         <VirtualStudioSection />
+        <CinematicGoldDivider />
         <GallerySection />
-        <CategoryCards />
+        <CinematicGoldDivider />
         <BookingWizard />
       </main>
       <Footer onOpenAdmin={() => setIsAdminOpen(true)} />

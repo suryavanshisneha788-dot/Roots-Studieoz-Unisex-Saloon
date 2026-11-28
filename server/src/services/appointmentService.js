@@ -11,7 +11,7 @@ export const STUDIO_SPECIALISTS = [
   { id: 6, name: 'Couture Nail Artist', category: 'nails', title: 'Hand-Painted Nail Art Specialist', experienceFocus: 'Minimalist chrome, gold foil & bespoke freehand art' },
   { id: 7, name: 'Master Bridal & HD Artist', category: 'makeup', title: 'Lead Bridal & Red Carpet Artist', experienceFocus: 'Long-wear HD bridal glam & individualized symmetry contouring' },
   { id: 8, name: 'Celebration Makeup Artist', category: 'makeup', title: 'Evening & Editorial Glam Specialist', experienceFocus: 'Smoky reception looks & photography-calibrated finishes' },
-  { id: 9, name: 'First Available Specialist', category: 'all', title: 'Studio Team Assignment', experienceFocus: 'Assigned to the first available senior artist at ROOTS STUDIOS' },
+  { id: 9, name: 'First Available Specialist', category: 'all', title: 'Studio Team Assignment', experienceFocus: 'Assigned to the first available senior artist at ROOTS STUDIEOZ' },
 ];
 
 // Configured Business Hours: 10:00 AM to 08:00 PM (Hourly booking slots)
@@ -488,7 +488,7 @@ export const fetchStylistsAdmin = async () => {
  */
 export const addStylistAdmin = async ({ name, category, title, experienceFocus, isAvailable = true }) => {
   if (!name || !category || !title) {
-    const err = new Error('Stylist name, salon category, and title are required.');
+    const err = new Error('Stylist name, saloon category, and title are required.');
     err.statusCode = 400;
     throw err;
   }

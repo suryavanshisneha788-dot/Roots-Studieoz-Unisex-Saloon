@@ -157,7 +157,7 @@ export const AdminServices = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', color: '#F8F6F0', fontWeight: 700 }}>
-            Salon Services Catalog & Pricing Operations
+            Saloon Services Catalog & Pricing Operations
           </h2>
           <p style={{ fontSize: '0.8rem', color: '#A6A097', marginTop: '2px' }}>
             Manage experience menus, live pricing, durations and booking availability across all studio disciplines.
@@ -184,7 +184,7 @@ export const AdminServices = () => {
               boxShadow: '0 4px 12px rgba(198, 161, 91, 0.25)',
             }}
           >
-            <Plus size={16} /> Add Salon Service
+            <Plus size={16} /> Add Saloon Service
           </button>
           <button
             onClick={fetchServiceCatalog}
@@ -285,7 +285,7 @@ export const AdminServices = () => {
                 <tr>
                   <td colSpan="7" style={{ padding: '40px', textAlign: 'center', color: '#A6A097' }}>
                     <Sparkles size={20} className="animate-spin" style={{ margin: '0 auto 8px', color: '#C6A15B' }} />
-                    Loading official salon service catalog...
+                    Loading official saloon service catalog...
                   </td>
                 </tr>
               ) : filteredServices.length === 0 ? (
@@ -447,7 +447,7 @@ export const AdminServices = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: '#F8F6F0', marginBottom: '4px' }}>
-              {modalMode === 'add' ? 'Add New Salon Service' : 'Edit Service Specifications'}
+              {modalMode === 'add' ? 'Add New Saloon Service' : 'Edit Service Specifications'}
             </h3>
             <p style={{ fontSize: '0.8rem', color: '#A6A097', marginBottom: '20px' }}>
               Service pricing and duration changes synchronize with booking appointments in real time.

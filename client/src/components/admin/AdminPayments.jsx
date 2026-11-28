@@ -77,7 +77,7 @@ export const AdminPayments = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', color: '#F8F6F0', fontWeight: 700 }}>
-            Payments & Salon Revenue Ledger
+            Payments & Saloon Revenue Ledger
           </h2>
           <p style={{ fontSize: '0.8rem', color: '#A6A097', marginTop: '2px' }}>
             Comprehensive transaction settlement, payment gateway reconciliations, Cash at Studio records and GST tax invoices.
@@ -138,7 +138,7 @@ export const AdminPayments = () => {
             {formatPrice(summary.cashRevenue)}
           </div>
           <div style={{ fontSize: '0.74rem', color: '#C6A15B', marginTop: '4px' }}>
-            In-salon counter settlement
+            In-saloon counter settlement
           </div>
         </div>
 
@@ -414,10 +414,10 @@ export const AdminPayments = () => {
             <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px solid #C6A15B', paddingBottom: '18px' }}>
               <div>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 700, color: '#080808', letterSpacing: '0.08em', margin: 0 }}>
-                  ROOTS STUDIOS
+                  ROOTS STUDIEOZ
                 </h2>
                 <div style={{ fontSize: '0.74rem', letterSpacing: '0.18em', color: '#C6A15B', textTransform: 'uppercase', fontWeight: 600 }}>
-                  Unisex Salon & Beauty Studio
+                  Unisex Saloon & Beauty Studio
                 </div>
                 <div style={{ fontSize: '0.74rem', color: '#666', marginTop: '4px', lineHeight: 1.3 }}>
                   Main Road, Phaltan, Maharashtra 415523<br />
@@ -507,11 +507,11 @@ export const AdminPayments = () => {
             {/* Signature & Footer */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderTop: '1px dashed #DDD', paddingTop: '16px' }}>
               <div style={{ fontSize: '0.7rem', color: '#777', maxWidth: '320px', lineHeight: 1.4 }}>
-                This is a computer-generated tax invoice. Thank you for choosing ROOTS STUDIOS Unisex Salon, Phaltan.
+                This is a computer-generated tax invoice. Thank you for choosing ROOTS STUDIEOZ Unisex Saloon, Phaltan.
               </div>
               <div style={{ textAlign: 'center' }}>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.85rem', color: '#C6A15B', fontWeight: 700 }}>
-                  ROOTS STUDIOS
+                  ROOTS STUDIEOZ
                 </div>
                 <div style={{ fontSize: '0.68rem', color: '#888', borderTop: '1px solid #AAA', paddingTop: '2px', marginTop: '16px' }}>
                   Authorized Signatory

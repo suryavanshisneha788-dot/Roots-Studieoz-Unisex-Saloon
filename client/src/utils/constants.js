@@ -3,8 +3,8 @@
  */
 
 export const SALON_INFO = {
-  NAME: 'ROOTS STUDIOS',
-  TAGLINE: 'UNISEX SALON & BEAUTY STUDIO',
+  NAME: 'ROOTS STUDIEOZ',
+  TAGLINE: 'UNISEX SALOON & BEAUTY STUDIO',
   LOCATION: 'Phaltan, Maharashtra, India',
 };
 

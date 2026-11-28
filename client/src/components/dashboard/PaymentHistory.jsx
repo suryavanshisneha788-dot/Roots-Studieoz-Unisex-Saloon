@@ -62,7 +62,7 @@ export const PaymentHistory = () => {
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Payment Tax Invoice – ROOTS STUDIOS (${payment.transactionReference})</title>
+  <title>Payment Tax Invoice – ROOTS STUDIEOZ (${payment.transactionReference})</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap');
     body { background-color: #080808; color: #EAE5D9; font-family: 'Montserrat', sans-serif; padding: 40px; margin: 0; }
@@ -85,8 +85,8 @@ export const PaymentHistory = () => {
 <body>
   <div class="container">
     <div class="header">
-      <div class="brand-title">ROOTS STUDIOS</div>
-      <div class="brand-sub">UNISEX SALON &amp; BEAUTY STUDIO &bull; PHALTAN, MAHARASHTRA</div>
+      <div class="brand-title">ROOTS STUDIEOZ</div>
+      <div class="brand-sub">UNISEX SALOON &amp; BEAUTY STUDIO &bull; PHALTAN, MAHARASHTRA</div>
       <div class="badge">OFFICIAL PAYMENT INVOICE</div>
     </div>
     <div class="grid">
@@ -106,7 +106,7 @@ export const PaymentHistory = () => {
       </tbody>
     </table>
     <div class="footer">
-      <strong>ROOTS STUDIOS ATELIER</strong><br/>
+      <strong>ROOTS STUDIEOZ ATELIER</strong><br/>
       Phaltan, Maharashtra, India<br/>
       This is a system-generated official payment receipt.
     </div>
@@ -205,7 +205,7 @@ export const PaymentHistory = () => {
                   </div>
 
                   <div style={{ color: '#F8F6F0', fontSize: '0.92rem', fontWeight: 600, marginTop: '2px' }}>
-                    {p.serviceName || 'Salon Experience'}
+                    {p.serviceName || 'Saloon Experience'}
                   </div>
 
                   <div style={{ fontSize: '0.74rem', color: '#8E887E' }}>

@@ -246,7 +246,7 @@ export const BookingWizard = () => {
       id="book"
       style={{
         backgroundColor: '#070707',
-        padding: '120px 0 130px',
+        padding: '65px 0 75px',
         position: 'relative',
         borderTop: '1px solid rgba(198, 161, 91, 0.18)',
         borderBottom: '1px solid rgba(198, 161, 91, 0.18)',
@@ -271,7 +271,7 @@ export const BookingWizard = () => {
       <div className="container-luxury" style={{ position: 'relative', zIndex: 10 }}>
         
         {/* Header Intro */}
-        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 50px' }}>
+        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 30px' }}>
           <div
             style={{
               display: 'inline-flex',
@@ -318,7 +318,7 @@ export const BookingWizard = () => {
             }}
           >
             <MapPin size={15} />
-            <span>ROOTS STUDIOS &bull; PHALTAN, MAHARASHTRA</span>
+            <span>ROOTS STUDIEOZ &bull; PHALTAN, MAHARASHTRA</span>
           </div>
 
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: '0.94rem', color: '#A6A097', lineHeight: 1.7 }}>
@@ -329,6 +329,7 @@ export const BookingWizard = () => {
         {/* Wizard Multi-Step Progress Tracker */}
         {currentStep < 7 && (
           <div
+            className="booking-step-indicator"
             style={{
               maxWidth: '880px',
               margin: '0 auto 46px',
@@ -440,6 +441,7 @@ export const BookingWizard = () => {
             </h3>
 
             <div
+              className="booking-category-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
@@ -632,6 +634,7 @@ export const BookingWizard = () => {
             </h3>
 
             <div
+              className="booking-stylist-grid"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
@@ -735,7 +738,7 @@ export const BookingWizard = () => {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                 gap: '30px',
                 backgroundColor: '#121212',
                 border: '1px solid rgba(198, 161, 91, 0.22)',
@@ -816,6 +819,7 @@ export const BookingWizard = () => {
                   </div>
                 ) : (
                   <div
+                    className="booking-time-grid"
                     style={{
                       display: 'grid',
                       gridTemplateColumns: 'repeat(2, 1fr)',
@@ -1087,7 +1091,7 @@ export const BookingWizard = () => {
                     {selectedDate} at {selectedTime}
                   </div>
                   <div style={{ color: '#8E887E', fontSize: '0.78rem', marginTop: '2px' }}>
-                    ROOTS STUDIOS Atelier &bull; Phaltan, Maharashtra
+                    ROOTS STUDIEOZ Atelier &bull; Phaltan, Maharashtra
                   </div>
                 </div>
                 <button
@@ -1371,7 +1375,7 @@ export const BookingWizard = () => {
               }}
             >
               <MapPin size={16} color="#C6A15B" />
-              <span>ROOTS STUDIOS &bull; Phaltan, Maharashtra, India</span>
+              <span>ROOTS STUDIEOZ &bull; Phaltan, Maharashtra, India</span>
             </div>
 
             {/* Confirmation Actions */}
@@ -1415,6 +1419,7 @@ export const BookingWizard = () => {
         {/* Wizard Controls Footer (Previous / Next Buttons) */}
         {currentStep < 6 && (
           <div
+            className="booking-action-footer"
             style={{
               display: 'flex',
               alignItems: 'center',

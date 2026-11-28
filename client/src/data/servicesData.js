@@ -15,7 +15,7 @@ export const beautyCategoriesData = [
     tagline: 'Unisex Hair Artistry & Texture Transformations',
     description:
       'From contemporary haircuts and dimensional color to restorative botanical therapies and bridal coiffure, our hair studio blends technical precision with individualized aesthetic consultations in Phaltan.',
-    heroImage: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80',
+    heroImage: '/images/hair-studio-hero.jpg',
     accentColor: '#C6A15B',
     accentTheme: 'gold',
     badge: 'FLAGSHIP UNISEX CRAFT',

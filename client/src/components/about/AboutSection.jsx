@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import { useCinematicScroll } from '../../hooks/useCinematicScroll.js';
+import { CinematicImageFrame } from '../common/CinematicImageFrame.jsx';
+import '../../styles/cinematicAnimations.css';
 import {
   Sparkles,
   Compass,
-  Target,
-  Eye,
   ShieldCheck,
   Award,
   Users,
@@ -19,6 +20,11 @@ import {
 
 export const AboutSection = () => {
   const [activeStudio, setActiveStudio] = useState('hair');
+  const [isAboutExpanded, setIsAboutExpanded] = useState(false);
+  const [introRef, isIntroRevealed] = useCinematicScroll(0.12);
+  const [storyRef, isStoryRevealed] = useCinematicScroll(0.12);
+  const [studiosRef, isStudiosRevealed] = useCinematicScroll(0.1);
+  const [pillarsRef, isPillarsRevealed] = useCinematicScroll(0.1);
 
   const studioCategories = [
     {
@@ -86,29 +92,6 @@ export const AboutSection = () => {
 
   const currentStudioData = studioCategories.find((s) => s.id === activeStudio) || studioCategories[0];
 
-  const galleryImages = [
-    {
-      url: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80',
-      title: 'Styling Sanctuary',
-      subtitle: 'Ergonomic workstations designed for relaxation'
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
-      title: 'Hair Spa & Wash Bar',
-      subtitle: 'Acoustic tranquility and soothing scalp massage'
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80',
-      title: 'Private Consultation Suite',
-      subtitle: 'Dedicated discussions for your signature style'
-    },
-    {
-      url: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80',
-      title: 'Bridal & Beauty Vanity',
-      subtitle: 'Color-balanced studio illumination'
-    }
-  ];
-
   const pillars = [
     {
       icon: <Users size={22} />,
@@ -137,12 +120,47 @@ export const AboutSection = () => {
       id="about"
       style={{
         backgroundColor: '#080808',
-        padding: '110px 0 130px',
+        padding: '65px 0 70px',
         position: 'relative',
         borderTop: '1px solid rgba(198, 161, 91, 0.15)',
         overflow: 'hidden'
       }}
     >
+      {/* Real ROOTS STUDIEOZ Salon Background Video */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster="/images/roots-studieoz-salon-poster.jpg"
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: 'center',
+          pointerEvents: 'none',
+          zIndex: 1,
+          opacity: 0.52,
+          filter: 'brightness(0.95) contrast(1.08) blur(0.5px)',
+        }}
+      >
+        <source src="/videos/roots-studieoz-salon-real.mp4" type="video/mp4" />
+      </video>
+
+      {/* Luxury Dark Obsidian Scrim Vignette Overlay to ensure 100% crisp readability */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(ellipse at 50% 30%, rgba(8, 8, 8, 0.65) 0%, rgba(8, 8, 8, 0.88) 85%, #080808 100%)',
+          pointerEvents: 'none',
+          zIndex: 2,
+        }}
+      />
+
       {/* Background Subtle Ambient Aura */}
       <div
         style={{
@@ -176,7 +194,11 @@ export const AboutSection = () => {
         {/* ===================================================================
             1. SECTION INTRO HEADER
             =================================================================== */}
-        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 80px' }}>
+        <div
+          ref={introRef}
+          className={`reveal-fade-up ${isIntroRevealed ? 'is-revealed' : ''}`}
+          style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 40px' }}
+        >
           <div
             style={{
               display: 'inline-flex',
@@ -192,10 +214,11 @@ export const AboutSection = () => {
             }}
           >
             <Sparkles size={14} />
-            <span>ABOUT ROOTS STUDIOS</span>
+            <span>ABOUT ROOTS STUDIEOZ</span>
           </div>
 
           <h2
+            className={`reveal-heading-3d ${isIntroRevealed ? 'is-revealed' : ''}`}
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.1rem, 4.8vw, 3.5rem)',
@@ -236,9 +259,8 @@ export const AboutSection = () => {
               letterSpacing: '0.03em'
             }}
           >
-            ROOTS STUDIOS is an upscale unisex salon and beauty studio created to deliver an elevated grooming,
-            styling, and rejuvenation experience. Founded in Phaltan, we bring meticulous attention to detail,
-            modern hygiene, and specialized expertise under one cohesive roof.
+            ROOTS STUDIEOZ brings world-class unisex artistry, clinical hygiene, and bespoke beauty care
+            to Phaltan, Maharashtra—uniting specialized talent, luxury comfort, and flawless craftsmanship.
           </p>
         </div>
 
@@ -246,76 +268,27 @@ export const AboutSection = () => {
             2. OUR STORY & ABOUT OUR STUDIO (Editorial 2-Column Layout)
             =================================================================== */}
         <div
+          ref={storyRef}
+          className="about-story-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '50px',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+            gap: '40px',
             alignItems: 'center',
-            marginBottom: '100px'
+            marginBottom: '48px'
           }}
         >
           {/* Left Column: Visual Composition with Gold Accents */}
-          <div style={{ position: 'relative' }}>
-            <div
-              style={{
-                position: 'relative',
-                borderRadius: '3px',
-                overflow: 'hidden',
-                border: '1px solid rgba(198, 161, 91, 0.3)',
-                boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8)'
-              }}
-            >
-              <img
-                src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85"
-                alt="ROOTS STUDIOS Phaltan Salon Interior"
-                style={{
-                  width: '100%',
-                  height: '520px',
-                  objectFit: 'cover',
-                  display: 'block',
-                  filter: 'brightness(0.85) contrast(1.1)'
-                }}
-              />
-              <div
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background: 'linear-gradient(to top, rgba(8, 8, 8, 0.95) 0%, rgba(8, 8, 8, 0.2) 60%, transparent 100%)'
-                }}
-              />
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: '30px',
-                  left: '30px',
-                  right: '30px'
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    color: '#C6A15B',
-                    fontSize: '1.25rem',
-                    letterSpacing: '0.1em',
-                    fontWeight: 700
-                  }}
-                >
-                  ROOTS STUDIOS
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-sans)',
-                    color: '#EAE5D9',
-                    fontSize: '0.8rem',
-                    letterSpacing: '0.2em',
-                    textTransform: 'uppercase',
-                    marginTop: '4px'
-                  }}
-                >
-                  FLAGSHIP STUDIO &bull; PHALTAN
-                </div>
-              </div>
-            </div>
+          <div className="reveal-slide-left about-hero-image-wrap" style={{ position: 'relative' }}>
+            <CinematicImageFrame
+              src="/images/roots-luxury-salon-interior.jpg"
+              alt="ROOTS STUDIEOZ Phaltan Saloon Interior"
+              height="auto"
+              objectFit="contain"
+              objectPosition="center"
+              backgroundColor="#080808"
+              filter="brightness(0.98) contrast(1.05)"
+            />
 
             {/* Floating Luxury Detail Badge */}
             <div
@@ -329,7 +302,8 @@ export const AboutSection = () => {
                 backdropFilter: 'blur(16px)',
                 borderRadius: '2px',
                 boxShadow: '0 15px 35px rgba(0, 0, 0, 0.85)',
-                display: 'none'
+                display: 'none',
+                zIndex: 5
               }}
               className="about-accent-badge"
             >
@@ -359,7 +333,10 @@ export const AboutSection = () => {
           </div>
 
           {/* Right Column: Narrative (Our Story & About Our Studio) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+          <div
+            className={`reveal-fade-up ${isStoryRevealed ? 'is-revealed' : ''}`}
+            style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}
+          >
             <div>
               <div
                 style={{
@@ -375,6 +352,7 @@ export const AboutSection = () => {
                 OUR STORY
               </div>
               <h3
+                className={`reveal-heading-3d ${isStoryRevealed ? 'is-revealed' : ''}`}
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: '1.9rem',
@@ -396,387 +374,95 @@ export const AboutSection = () => {
                   letterSpacing: '0.02em'
                 }}
               >
-                ROOTS STUDIOS was envisioned to bring high-caliber, metropolitan salon standards to Phaltan,
-                Maharashtra. We identified a desire for a sophisticated, truly unisex space where clients
-                could enjoy premium hair transformations, restorative skin therapies, elegant nail care, and
-                flawless makeup without compromising on hospitality, hygiene, or privacy.
+                Born from a vision to bring metropolitan saloon standards to Phaltan, ROOTS STUDIEOZ delivers
+                elevated hair transformations, clinical skincare, couture nail design, and bridal artistry within
+                an atmosphere of quiet luxury.
               </p>
             </div>
 
-            <div style={{ height: '1px', backgroundColor: 'rgba(198, 161, 91, 0.16)' }} />
-
-            <div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.75rem',
-                  letterSpacing: '0.25em',
-                  color: '#C6A15B',
-                  textTransform: 'uppercase',
-                  fontWeight: 600,
-                  marginBottom: '10px'
-                }}
-              >
-                ABOUT OUR STUDIO
-              </div>
-              <h3
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.9rem',
-                  color: '#F8F6F0',
-                  letterSpacing: '0.06em',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  marginBottom: '14px'
-                }}
-              >
-                PURPOSEFUL ARCHITECTURE & AMBIANCE
-              </h3>
-              <p
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '0.92rem',
-                  color: '#A6A097',
-                  lineHeight: 1.8,
-                  letterSpacing: '0.02em'
-                }}
-              >
-                Every element of our Phaltan studio has been carefully curated—from customized acoustic warmth
-                and warm gold lighting to plush ergonomic chairs and dedicated treatment stations.
-                Our environment is designed to provide an unhurried escape where you can unwind while our
-                stylists and therapists attend to your aesthetic needs.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ===================================================================
-            3. LUXURY PHOTOGRAPHY MOSAIC
-            =================================================================== */}
-        <div style={{ marginBottom: '110px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <div
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.72rem',
-                letterSpacing: '0.25em',
-                color: '#C6A15B',
-                textTransform: 'uppercase',
-                fontWeight: 600,
-                marginBottom: '8px'
-              }}
-            >
-              STUDIO ATMOSPHERE
-            </div>
-            <h3
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(1.6rem, 3.2vw, 2.4rem)',
-                color: '#F8F6F0',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase'
-              }}
-            >
-              GLIMPSES OF THE <span className="gold-gradient-text">SANCTUARY</span>
-            </h3>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '24px'
-            }}
-          >
-            {galleryImages.map((img, idx) => (
-              <div
-                key={idx}
-                style={{
-                  position: 'relative',
-                  height: '320px',
-                  borderRadius: '3px',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(198, 161, 91, 0.2)',
-                  backgroundColor: '#171717',
-                  boxShadow: '0 12px 30px rgba(0, 0, 0, 0.7)'
-                }}
-                className="gold-border-glow"
-              >
-                <img
-                  src={img.url}
-                  alt={img.title}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    filter: 'brightness(0.75) contrast(1.1)',
-                    transition: 'transform 0.6s ease'
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.06)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                />
+            {/* Mobile-toggleable extended story */}
+            <div className={`about-extra-story ${isAboutExpanded ? 'is-expanded' : ''}`}>
+              {/* Glowing flowing gold light line */}
+              <div style={{ position: 'relative', height: '1px', backgroundColor: 'rgba(198, 161, 91, 0.16)', overflow: 'hidden', margin: '14px 0' }}>
                 <div
+                  className="flowing-light-beam"
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    background: 'linear-gradient(to top, rgba(8, 8, 8, 0.9) 0%, transparent 55%)',
-                    pointerEvents: 'none'
+                    background: 'linear-gradient(90deg, transparent 0%, #FFF4D0 50%, transparent 100%)',
                   }}
                 />
+              </div>
+
+              <div>
                 <div
                   style={{
-                    position: 'absolute',
-                    bottom: '20px',
-                    left: '20px',
-                    right: '20px',
-                    zIndex: 2
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.25em',
+                    color: '#C6A15B',
+                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                    marginBottom: '10px'
                   }}
                 >
-                  <h4
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      color: '#F8F6F0',
-                      fontSize: '1.05rem',
-                      letterSpacing: '0.08em',
-                      fontWeight: 600,
-                      textTransform: 'uppercase'
-                    }}
-                  >
-                    {img.title}
-                  </h4>
-                  <p
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      color: '#C6A15B',
-                      fontSize: '0.74rem',
-                      letterSpacing: '0.04em',
-                      marginTop: '3px'
-                    }}
-                  >
-                    {img.subtitle}
-                  </p>
+                  ABOUT OUR STUDIO
                 </div>
+                <h3
+                  className={`reveal-heading-3d ${isStoryRevealed ? 'is-revealed' : ''}`}
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '1.9rem',
+                    color: '#F8F6F0',
+                    letterSpacing: '0.06em',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    marginBottom: '14px'
+                  }}
+                >
+                  PURPOSEFUL ARCHITECTURE & AMBIANCE
+                </h3>
+                <p
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '0.92rem',
+                    color: '#A6A097',
+                    lineHeight: 1.8,
+                    letterSpacing: '0.02em'
+                  }}
+                >
+                  Curated with ambient gold lighting, acoustic tranquility, and ergonomic private suites,
+                  our Phaltan studio offers an unhurried escape designed for pure aesthetic indulgence.
+                </p>
               </div>
-            ))}
+            </div>
+
+            {/* Mobile Read More / Read Less Toggle */}
+            <button
+              type="button"
+              onClick={() => setIsAboutExpanded(!isAboutExpanded)}
+              className="about-read-more-btn"
+            >
+              <span>{isAboutExpanded ? 'Show Less' : 'Read Full Story'}</span>
+              <ArrowRight
+                size={14}
+                style={{
+                  transform: isAboutExpanded ? 'rotate(-90deg)' : 'rotate(90deg)',
+                  transition: 'transform 0.3s ease',
+                }}
+              />
+            </button>
           </div>
         </div>
 
         {/* ===================================================================
-            4. OUR PHILOSOPHY, MISSION & VISION (3 Luxury Cards)
+            3. THE FOUR BEAUTY STUDIOS (Interactive Showcase)
             =================================================================== */}
-        <div style={{ marginBottom: '110px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '46px' }}>
-            <div
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.72rem',
-                letterSpacing: '0.28em',
-                color: '#C6A15B',
-                textTransform: 'uppercase',
-                fontWeight: 600,
-                marginBottom: '8px'
-              }}
-            >
-              CORE FOUNDATIONS
-            </div>
-            <h3
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
-                color: '#F8F6F0',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase'
-              }}
-            >
-              OUR PHILOSOPHY, MISSION & VISION
-            </h3>
-          </div>
-
+        <div ref={studiosRef} style={{ marginBottom: '48px' }}>
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-              gap: '28px'
-            }}
+            className={`reveal-fade-up ${isStudiosRevealed ? 'is-revealed' : ''}`}
+            style={{ textAlign: 'center', marginBottom: '28px' }}
           >
-            {/* Card 1: Our Philosophy */}
-            <div
-              style={{
-                padding: '40px 32px',
-                backgroundColor: '#171717',
-                border: '1px solid rgba(198, 161, 91, 0.22)',
-                borderRadius: '3px',
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '18px',
-                boxShadow: '0 15px 35px rgba(0, 0, 0, 0.6)'
-              }}
-              className="gold-border-glow"
-            >
-              <div
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '50%',
-                  border: '1px solid #C6A15B',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#C6A15B',
-                  background: 'rgba(198, 161, 91, 0.1)'
-                }}
-              >
-                <Compass size={22} />
-              </div>
-              <h4
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  color: '#F8F6F0',
-                  fontSize: '1.3rem',
-                  letterSpacing: '0.08em',
-                  fontWeight: 700,
-                  textTransform: 'uppercase'
-                }}
-              >
-                OUR PHILOSOPHY
-              </h4>
-              <p
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  color: '#A6A097',
-                  fontSize: '0.88rem',
-                  lineHeight: 1.7,
-                  letterSpacing: '0.02em'
-                }}
-              >
-                We view styling and beauty care as an authentic expression of individual identity.
-                Rather than imposing temporary or uniform trends, we honor each client’s unique features,
-                lifestyle, and natural hair texture to craft a look that feels genuinely yours.
-              </p>
-            </div>
-
-            {/* Card 2: Our Mission */}
-            <div
-              style={{
-                padding: '40px 32px',
-                backgroundColor: '#171717',
-                border: '1px solid rgba(198, 161, 91, 0.22)',
-                borderRadius: '3px',
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '18px',
-                boxShadow: '0 15px 35px rgba(0, 0, 0, 0.6)'
-              }}
-              className="gold-border-glow"
-            >
-              <div
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '50%',
-                  border: '1px solid #C6A15B',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#C6A15B',
-                  background: 'rgba(198, 161, 91, 0.1)'
-                }}
-              >
-                <Target size={22} />
-              </div>
-              <h4
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  color: '#F8F6F0',
-                  fontSize: '1.3rem',
-                  letterSpacing: '0.08em',
-                  fontWeight: 700,
-                  textTransform: 'uppercase'
-                }}
-              >
-                OUR MISSION
-              </h4>
-              <p
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  color: '#A6A097',
-                  fontSize: '0.88rem',
-                  lineHeight: 1.7,
-                  letterSpacing: '0.02em'
-                }}
-              >
-                To provide the community of Phaltan with an uncompromising unisex salon standard—delivering
-                masterful hair, skin, nail, and makeup services with world-class hospitality, thorough consultation,
-                and impeccable sanitary rigor in every session.
-              </p>
-            </div>
-
-            {/* Card 3: Our Vision */}
-            <div
-              style={{
-                padding: '40px 32px',
-                backgroundColor: '#171717',
-                border: '1px solid rgba(198, 161, 91, 0.22)',
-                borderRadius: '3px',
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '18px',
-                boxShadow: '0 15px 35px rgba(0, 0, 0, 0.6)'
-              }}
-              className="gold-border-glow"
-            >
-              <div
-                style={{
-                  width: '46px',
-                  height: '46px',
-                  borderRadius: '50%',
-                  border: '1px solid #C6A15B',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#C6A15B',
-                  background: 'rgba(198, 161, 91, 0.1)'
-                }}
-              >
-                <Eye size={22} />
-              </div>
-              <h4
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  color: '#F8F6F0',
-                  fontSize: '1.3rem',
-                  letterSpacing: '0.08em',
-                  fontWeight: 700,
-                  textTransform: 'uppercase'
-                }}
-              >
-                OUR VISION
-              </h4>
-              <p
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  color: '#A6A097',
-                  fontSize: '0.88rem',
-                  lineHeight: 1.7,
-                  letterSpacing: '0.02em'
-                }}
-              >
-                To be celebrated across Maharashtra as a premier benchmark for unisex salon craftsmanship,
-                renowned for setting higher benchmarks in stylistic mastery, conscious formulation choices,
-                and an atmosphere of quiet luxury.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ===================================================================
-            5. THE FOUR BEAUTY STUDIOS (Interactive Showcase)
-            =================================================================== */}
-        <div style={{ marginBottom: '110px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
             <div
               style={{
                 fontFamily: 'var(--font-sans)',
@@ -791,6 +477,7 @@ export const AboutSection = () => {
               DISTINCT DISCIPLINES
             </div>
             <h3
+              className={`reveal-heading-3d ${isStudiosRevealed ? 'is-revealed' : ''}`}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
@@ -799,7 +486,7 @@ export const AboutSection = () => {
                 textTransform: 'uppercase'
               }}
             >
-              THE FOUR STUDIOS OF <span className="gold-gradient-text">ROOTS</span>
+              THE FOUR STUDIEOZ OF <span className="gold-gradient-text">ROOTS</span>
             </h3>
           </div>
 
@@ -810,15 +497,16 @@ export const AboutSection = () => {
               justifyContent: 'center',
               flexWrap: 'wrap',
               gap: '12px',
-              marginBottom: '36px'
+              marginBottom: '24px'
             }}
           >
-            {studioCategories.map((item) => {
+            {studioCategories.map((item, sTabIdx) => {
               const isSelected = activeStudio === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => setActiveStudio(item.id)}
+                  className={`reveal-zoom-in reveal-delay-${sTabIdx + 1}`}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -846,10 +534,11 @@ export const AboutSection = () => {
 
           {/* Active Studio Feature Card */}
           <div
+            className="reveal-zoom-in"
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '40px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+              gap: '28px',
               backgroundColor: '#121212',
               border: '1px solid rgba(198, 161, 91, 0.25)',
               borderRadius: '3px',
@@ -857,7 +546,7 @@ export const AboutSection = () => {
               boxShadow: '0 20px 45px rgba(0, 0, 0, 0.7)'
             }}
           >
-            <div style={{ height: '380px', position: 'relative' }}>
+            <div className="reveal-slide-left" style={{ height: '320px', position: 'relative' }}>
               <img
                 src={currentStudioData.image}
                 alt={currentStudioData.name}
@@ -880,12 +569,13 @@ export const AboutSection = () => {
             </div>
 
             <div
+              className="reveal-fade-up"
               style={{
-                padding: '36px 36px 36px 12px',
+                padding: '24px 24px 24px 12px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                gap: '16px'
+                gap: '14px'
               }}
             >
               <div
@@ -949,8 +639,11 @@ export const AboutSection = () => {
         {/* ===================================================================
             6. WHY CHOOSE ROOTS STUDIOS (4 Distinct Pillars)
             =================================================================== */}
-        <div>
-          <div style={{ textAlign: 'center', marginBottom: '50px' }}>
+        <div ref={pillarsRef}>
+          <div
+            className={`reveal-fade-up ${isPillarsRevealed ? 'is-revealed' : ''}`}
+            style={{ textAlign: 'center', marginBottom: '32px' }}
+          >
             <div
               style={{
                 fontFamily: 'var(--font-sans)',
@@ -965,6 +658,7 @@ export const AboutSection = () => {
               STANDARDS OF DISTINCTION
             </div>
             <h3
+              className={`reveal-heading-3d ${isPillarsRevealed ? 'is-revealed' : ''}`}
               style={{
                 fontFamily: 'var(--font-display)',
                 fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
@@ -973,31 +667,33 @@ export const AboutSection = () => {
                 textTransform: 'uppercase'
               }}
             >
-              WHY CHOOSE <span className="gold-gradient-text">ROOTS STUDIOS</span>
+              WHY CHOOSE <span className="gold-gradient-text">ROOTS STUDIEOZ</span>
             </h3>
           </div>
 
           <div
+            className="about-pillars-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-              gap: '24px'
+              gap: '20px',
+              perspective: '1000px',
+              transformStyle: 'preserve-3d',
             }}
           >
             {pillars.map((item, idx) => (
               <div
                 key={idx}
+                className={`reveal-card-3d reveal-delay-${idx + 1} about-pillar-card ${isPillarsRevealed ? 'is-revealed' : ''}`}
                 style={{
-                  padding: '34px 26px',
+                  padding: '24px 20px',
                   backgroundColor: '#141414',
                   border: '1px solid rgba(198, 161, 91, 0.18)',
                   borderRadius: '3px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '14px',
-                  transition: 'transform 0.3s ease, border-color 0.3s ease'
+                  gap: '10px',
                 }}
-                className="gold-border-glow"
               >
                 <div
                   style={{

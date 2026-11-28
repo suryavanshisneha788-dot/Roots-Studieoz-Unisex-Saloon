@@ -11,6 +11,6 @@ const PORT = process.env.PORT || 5000;
 testConnection();
 
 app.listen(PORT, () => {
-  logger.info(`ROOTS STUDIOS API Server running on http://localhost:${PORT}`);
+  logger.info(`ROOTS STUDIEOZ API Server running on http://localhost:${PORT}`);
   logger.info(`Environment: ${process.env.NODE_ENV || 'development'}`);
 });
