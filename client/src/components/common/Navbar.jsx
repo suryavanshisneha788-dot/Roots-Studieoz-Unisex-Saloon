@@ -103,6 +103,7 @@ export const Navbar = ({ onOpenDashboard }) => {
 
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span
+                className="navbar-brand-text"
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: 'clamp(0.95rem, 3.8vw, 1.2rem)',

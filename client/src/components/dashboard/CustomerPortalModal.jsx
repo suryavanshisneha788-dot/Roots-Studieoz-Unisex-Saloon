@@ -126,6 +126,7 @@ export const CustomerPortalModal = ({ isOpen, onClose }) => {
       >
         {/* Top Header Bar */}
         <div
+          className="portal-header-bar"
           style={{
             padding: '16px 28px',
             backgroundColor: '#121212',

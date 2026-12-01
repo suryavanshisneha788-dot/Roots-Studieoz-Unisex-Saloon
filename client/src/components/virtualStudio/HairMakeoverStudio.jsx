@@ -881,6 +881,7 @@ export const HairMakeoverStudio = ({ onDiscoverLook }) => {
 
         {/* Transformation Category Selector Tabs */}
         <div
+          className="trans-tabs-row"
           style={{
             display: 'flex',
             justifyContent: 'center',
@@ -934,7 +935,7 @@ export const HairMakeoverStudio = ({ onDiscoverLook }) => {
           }}
         >
           {/* Left: Interactive Draggable Comparison Slider */}
-          <div style={{ position: 'relative', minHeight: '440px' }}>
+          <div className="trans-slider-col" style={{ position: 'relative', minHeight: '440px' }}>
             <style>{`
               @keyframes goldHandleGlow {
                 0%, 100% {

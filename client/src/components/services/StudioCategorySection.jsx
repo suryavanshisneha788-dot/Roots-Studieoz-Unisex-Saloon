@@ -168,7 +168,7 @@ export const StudioCategorySection = ({ category, index }) => {
           {/* Column 2: Narrative & Studio Attributes */}
           <div
             ref={textRef}
-            className={`reveal-fade-up ${isTextRevealed ? 'is-revealed' : ''}`}
+            className={`reveal-fade-up category-text-col ${isTextRevealed ? 'is-revealed' : ''}`}
             style={{
               order: isEven ? 2 : 1,
               display: 'flex',
@@ -296,7 +296,7 @@ export const StudioCategorySection = ({ category, index }) => {
             >
               <button
                 onClick={scrollToGrid}
-                className="btn-outline-gold"
+                className="btn-outline-gold category-explore-btn"
                 style={{ padding: '13px 26px', fontSize: '0.8rem' }}
               >
                 <Compass size={15} color={category.accentColor} />

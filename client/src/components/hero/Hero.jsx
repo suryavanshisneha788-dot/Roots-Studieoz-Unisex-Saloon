@@ -304,6 +304,7 @@ export const Hero = () => {
       >
         {/* Prestige Studio Badge */}
         <div
+          className="hero-prestige-badge"
           style={{
             display: 'inline-flex',
             alignItems: 'center',

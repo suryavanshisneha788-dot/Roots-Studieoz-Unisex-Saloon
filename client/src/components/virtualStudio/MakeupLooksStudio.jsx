@@ -87,6 +87,7 @@ export const MakeupLooksStudio = ({ onDiscoverLook }) => {
 
       {/* Style Tabs */}
       <div
+        className="studio-tabs-row"
         style={{
           display: 'flex',
           justifyContent: 'center',
@@ -123,6 +124,7 @@ export const MakeupLooksStudio = ({ onDiscoverLook }) => {
 
       {/* Spotlight Feature Layout */}
       <div
+        className="studio-spotlight-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
@@ -135,7 +137,7 @@ export const MakeupLooksStudio = ({ onDiscoverLook }) => {
         }}
       >
         {/* Left: Look Photography */}
-        <div style={{ position: 'relative', height: '460px' }}>
+        <div className="studio-spotlight-media" style={{ position: 'relative', height: '460px' }}>
           <img
             src={activeStyle.image}
             alt={activeStyle.title}
@@ -193,6 +195,7 @@ export const MakeupLooksStudio = ({ onDiscoverLook }) => {
 
         {/* Right: Technical Spec Breakdown */}
         <div
+          className="studio-spotlight-body"
           style={{
             padding: '36px 36px 36px 12px',
             display: 'flex',

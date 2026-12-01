@@ -49,91 +49,91 @@ export const NailArtStudio = ({ onDiscoverLook }) => {
     { name: 'Metallic Bronze', hex: '#9E7B35', finish: 'Burnished Gold Foil', accent: 'Hand-Gilded Metallic Leaf' },
   ];
 
-  // Comprehensive shape-strict 36-combination lookup catalog
-  // Every shape selection is guaranteed to show ONLY that exact nail shape photograph
+  // Comprehensive 36-combination lookup catalog (6 shapes × 6 finishes = 36 unique photographs)
+  // Every shape + colour selection maps to its exact matching shape and polish image
   const nailCatalog = {
     // 1. ALMOND COMBINATIONS (Slim, tapered sides with rounded pointed tips)
     'Almond__Champagne Nude': {
-      image: '/images/nails/almond-champagne.jpg',
+      image: '/images/nails/almond-champagne.jpg?v=3',
       designTitle: 'Minimalist Champagne Glaze',
       style: 'Slender Almond Apex with Liquid Champagne Sheen',
       ritual: 'Russian Manicure Cuticle Care + Haute Gel Sculpt + Champagne Lustre Seal',
       badge: 'SIGNATURE BESTSELLER',
     },
     'Almond__Velvet Rouge': {
-      image: '/images/nails/almond-rouge.jpg',
+      image: '/images/nails/almond-rouge.jpg?v=3',
       designTitle: 'Velvet Crimson Almond Splendor',
       style: 'Deep Wine Glaze on Slender Contoured Nails',
       ritual: 'Signature Apex Architecture + Rich Pigment Layering + Glass Topcoat',
       badge: 'ROYAL OPULENCE',
     },
     'Almond__Pure Pearl': {
-      image: '/images/nails/almond-champagne.jpg',
+      image: '/images/nails/almond-pearl.jpg?v=3',
       designTitle: 'Luminescent Almond Pearl Mirage',
       style: 'Tapered Almond Silhouette with Iridescent Chrome Powder',
       ritual: 'Silk Foundation Base + Iridescent Pearl Infusion + High Gloss UV Cure',
       badge: 'ETHEREAL CHIC',
     },
     'Almond__Obsidian Noir': {
-      image: '/images/nails/almond-noir.jpg',
+      image: '/images/nails/almond-noir.jpg?v=3',
       designTitle: 'Obsidian Night Almond Statement',
-      style: 'Tapered High-Gloss Black Mirror Polish',
+      style: 'Tapered Matte & High-Gloss Duo Jet Black Polish',
       ritual: 'Deep Matte Base with Ultra-Gloss Accent Tips + Keratin Infusion',
       badge: 'HAUTE AVANT-GARDE',
     },
     'Almond__Frosted Rose': {
-      image: '/images/nails/almond-champagne.jpg',
+      image: '/images/nails/almond-rose.jpg?v=3',
       designTitle: 'Blushing Almond Petal Lustre',
-      style: 'Soft Rose Glaze on Elongated Slender Tips',
+      style: 'Soft Editorial Rose Glaze on Elongated Slender Tips',
       ritual: 'Gentle Cuticle Detailing + Semi-Sheer Rose Base + Satin Glass Seal',
       badge: 'ROMANTIC LUXE',
     },
     'Almond__Metallic Bronze': {
-      image: '/images/nails/almond-champagne.jpg',
+      image: '/images/nails/almond-bronze.jpg?v=3',
       designTitle: 'Gilded Bronze Almond Foil Accents',
       style: 'Burnished Bronze Gold Embellishments on Tapered Nails',
-      ritual: 'Hand-Placed 24K Gold Leaf Inlay + Sculpted Apex Polish',
+      ritual: 'Hand-Placed Metallic Bronze Finish + Sculpted Apex Polish',
       badge: 'EDITORIAL GLAMOUR',
     },
 
     // 2. COFFIN COMBINATIONS (Long tapered sides with a flat square tip)
     'Coffin__Champagne Nude': {
-      image: '/images/nails/coffin-champagne.jpg',
+      image: '/images/nails/coffin-champagne.jpg?v=3',
       designTitle: 'Architectural Champagne Ballerina',
       style: 'Tapered Flat-Tip Coffin Silhouette with Nude Chrome',
       ritual: 'Precision Ballerina Filing + High-Pigment Champagne Glaze',
       badge: 'MODERN MINIMALISM',
     },
     'Coffin__Velvet Rouge': {
-      image: '/images/nails/coffin-rouge.jpg',
+      image: '/images/nails/coffin-rouge.jpg?v=3',
       designTitle: 'Haute Velvet Ballerina Rouge',
       style: 'Couture Coffin Silhouette in Deep Burgundy Wine',
       ritual: 'Signature C-Curve Sculpt + Multi-Layer Crimson Pigment + Diamond Seal',
       badge: 'EDITORIAL SHOWPIECE',
     },
     'Coffin__Pure Pearl': {
-      image: '/images/nails/coffin-champagne.jpg',
+      image: '/images/nails/coffin-pearl.jpg?v=3',
       designTitle: 'Iridescent Coffin Glaze',
-      style: 'Ballerina Contour with Chromatic Mineral Sheen',
+      style: 'Ballerina Contour with Chromatic Mineral Pearl Sheen',
       ritual: 'Russian Manicure Detailing + Pearlized Powder Burnish + Glass Coat',
       badge: 'LUMINOUS COUTURE',
     },
     'Coffin__Obsidian Noir': {
-      image: '/images/nails/coffin-noir.jpg',
+      image: '/images/nails/coffin-noir.jpg?v=3',
       designTitle: 'Midnight Obsidian Coffin Luxe',
       style: 'Audacious Ballerina Black Mirror Finish',
       ritual: 'Structural Gel Extension + Triple Obsidian Pigment + High-Shine UV Top',
       badge: 'DRAMATIC EDGE',
     },
     'Coffin__Frosted Rose': {
-      image: '/images/nails/coffin-rouge.jpg',
+      image: '/images/nails/coffin-rose.jpg?v=3',
       designTitle: 'Frosted Rose Ballerina Elegance',
-      style: 'Tapered Coffin Nails with Delicate Blush Glow',
+      style: 'Tapered Coffin Nails with Delicate Blush Satin Glow',
       ritual: 'Cuticle Refining Ritual + Soft Rose Micro-Shimmer + Gel Apex Care',
       badge: 'SUBTLE SOPHISTICATION',
     },
     'Coffin__Metallic Bronze': {
-      image: '/images/nails/coffin-bronze.jpg',
+      image: '/images/nails/coffin-bronze.jpg?v=3',
       designTitle: 'Burnished Bronze Coffin Opulence',
       style: 'Sculpted Coffin Nails with Molten Bronze & Foil Accents',
       ritual: 'Hand-Sculpted Inlay + Metallic Chrome Pigment + Reinforced Seal',
@@ -142,86 +142,86 @@ export const NailArtStudio = ({ onDiscoverLook }) => {
 
     // 3. STILETTO COMBINATIONS (Long, sharply pointed nail tips)
     'Stiletto__Champagne Nude': {
-      image: '/images/nails/stiletto-champagne.jpg',
+      image: '/images/nails/stiletto-champagne.jpg?v=3',
       designTitle: 'Champagne Stiletto Luminescence',
       style: 'Fierce Tapered Point with Subtle Champagne Sheen',
       ritual: 'Reinforced Apex Sculpt + Natural Champagne Nude + Crystal Topcoat',
       badge: 'FIERCE ELEGANCE',
     },
     'Stiletto__Velvet Rouge': {
-      image: '/images/nails/stiletto-rouge.jpg',
+      image: '/images/nails/stiletto-rouge.jpg?v=3',
       designTitle: 'Vamp Velvet Stiletto Dagger',
       style: 'Dramatic Sharp Silhouette in Deep Opulent Wine',
       ritual: 'Acro-gel Stiletto Sculpt + Rich Velvet Rouge Enamel + High Gloss Seal',
       badge: 'HIGH-FASHION ICON',
     },
     'Stiletto__Pure Pearl': {
-      image: '/images/nails/stiletto-champagne.jpg',
+      image: '/images/nails/stiletto-pearl.jpg?v=3',
       designTitle: 'Chromatic Pearl Stiletto Claws',
       style: 'Sharp Modern Claws with Ethereal Pearl Glow',
       ritual: 'Structural Point Apex + Pearlescent Chrome Rub + Scratch-Proof Seal',
       badge: 'FUTURISTIC LUXE',
     },
     'Stiletto__Obsidian Noir': {
-      image: '/images/nails/stiletto-noir.jpg',
+      image: '/images/nails/stiletto-noir.jpg?v=3',
       designTitle: 'Obsidian Noir Stiletto Haute Couture',
       style: 'Razor-Sharp Pointed Claws in High-Gloss Black',
       ritual: 'High-Density Gel Structure + Mirror Black Enamel + Ultra-Hard UV Seal',
       badge: 'PURE AVANT-GARDE',
     },
     'Stiletto__Frosted Rose': {
-      image: '/images/nails/stiletto-champagne.jpg',
+      image: '/images/nails/stiletto-rose.jpg?v=3',
       designTitle: 'Frosted Rose Stiletto Romance',
       style: 'Tapered Point with Soft Blush Shimmer Glaze',
       ritual: 'Precision Tip Shaping + Sheer Frosted Rose Hue + Satin Shine',
       badge: 'REFINED DRAMA',
     },
     'Stiletto__Metallic Bronze': {
-      image: '/images/nails/stiletto-bronze.jpg',
+      image: '/images/nails/stiletto-bronze.jpg?v=3',
       designTitle: 'Burnished Gold Stiletto Royalty',
       style: 'Sharp High-Fashion Statement with Gilded Bronze Foil',
       ritual: 'Sculpted Acrylic Base + 24K Bronze Foil Layering + Diamond Gloss Shield',
       badge: 'SIGNATURE SHOWCASE',
     },
 
-    // 4. SQUARE COMBINATIONS (Straight parallel sides with flat square tips)
+    // 4. SQUARE COMBINATIONS (Straight parallel sides with sharp, flat square tips)
     'Square__Champagne Nude': {
-      image: '/images/nails/square-champagne.jpg',
+      image: '/images/nails/square-champagne.jpg?v=3',
       designTitle: 'Classic Champagne Geometric Square',
       style: 'Crisp 90° Corners with Sleek Champagne Lustre',
       ritual: 'Architectural Edge Filing + Neutral Nude Base + High-Shine Glaze',
       badge: 'TIMELESS CLASSIC',
     },
     'Square__Velvet Rouge': {
-      image: '/images/nails/square-rouge.jpg',
+      image: '/images/nails/square-rouge.jpg?v=3',
       designTitle: 'Royal Velvet Crimson Square',
       style: 'Crisp Straight Edges in Ultra-Deep Wine Red',
       ritual: 'Precision Cuticle Cleanse + Dual Red Pigment Layer + Glass Finish',
       badge: 'OPULENT SOPHISTICATION',
     },
     'Square__Pure Pearl': {
-      image: '/images/nails/square-pearl.jpg',
+      image: '/images/nails/square-pearl.jpg?v=3',
       designTitle: 'Haute Pearl Square Minimalism',
       style: 'Architectural Square Silhouette with Opal Chrome Finish',
       ritual: 'Classic Square Edge Sculpt + Mineral Pearl Shimmer + Scratch-Proof Glaze',
       badge: 'CLEAN GIRL LUXE',
     },
     'Square__Obsidian Noir': {
-      image: '/images/nails/square-noir.jpg',
+      image: '/images/nails/square-noir.jpg?v=3',
       designTitle: 'Obsidian Block Square Statement',
       style: 'Sharp Straight Edges in High-Gloss Jet Black',
       ritual: 'Reinforced Structure + Deep Noir Polish + Dual Finish Gloss & Matte',
       badge: 'MONOCHROME EDGE',
     },
     'Square__Frosted Rose': {
-      image: '/images/nails/square-pearl.jpg',
+      image: '/images/nails/square-rose.jpg?v=3',
       designTitle: 'Blush Frosted Square Chic',
       style: 'Precision Square Shape with Petal Rose Softness',
       ritual: 'Russian Filing Ritual + Rosy Neutral Pigment + Satin Topcoat',
       badge: 'EVERYDAY COUTURE',
     },
     'Square__Metallic Bronze': {
-      image: '/images/nails/square-bronze.jpg',
+      image: '/images/nails/square-bronze.jpg?v=3',
       designTitle: 'Gilded Bronze Square Foil',
       style: 'Geometric Straight Edges with Metallic Foil Embellishments',
       ritual: 'Precision Square Base + Gold Bronze Flakes + Crystal UV Shield',
@@ -230,42 +230,42 @@ export const NailArtStudio = ({ onDiscoverLook }) => {
 
     // 5. OVAL COMBINATIONS (Naturally curved sides with rounded oval tips)
     'Oval__Champagne Nude': {
-      image: '/images/nails/oval-champagne.jpg',
+      image: '/images/nails/oval-champagne.jpg?v=3',
       designTitle: 'Luminous Champagne Oval Chic',
       style: 'Gentle Rounded Silhouette with Warm Golden Nude Sheen',
       ritual: 'Natural Curved Filing + Champagne Pearl Glaze + Long-Wear Seal',
       badge: 'UNDERSTATED LUXURY',
     },
     'Oval__Velvet Rouge': {
-      image: '/images/nails/oval-rouge.jpg',
+      image: '/images/nails/oval-rouge.jpg?v=3',
       designTitle: 'Bespoke Velvet Oval Crimson',
       style: 'Harmonious Natural Curvature with Deep Berry Red',
       ritual: 'Organic Nail Strengthening + Velvet Pigment Cure + Gloss Barrier',
       badge: 'EFFORTLESS GLAMOUR',
     },
     'Oval__Pure Pearl': {
-      image: '/images/nails/oval-champagne.jpg',
+      image: '/images/nails/oval-pearl.jpg?v=3',
       designTitle: 'Iridescent Mineral Oval Sheen',
       style: 'Soft Curvature with Opal Chromatic Shimmer',
       ritual: 'Cuticle Hydration + Pure Pearlized Chrome + High-Vibrance Seal',
       badge: 'ETHEREAL HARMONY',
     },
     'Oval__Obsidian Noir': {
-      image: '/images/nails/oval-noir.jpg',
+      image: '/images/nails/oval-noir.jpg?v=3',
       designTitle: 'Sleek Obsidian Oval Mirror',
       style: 'Gentle Natural Oval in Midnight Black Lacquer',
       ritual: 'Deep Cleansing Manicure + Double Jet Noir Coat + Mirror Shine Top',
       badge: 'CONTEMPORARY CHIC',
     },
     'Oval__Frosted Rose': {
-      image: '/images/nails/oval-rose.jpg',
+      image: '/images/nails/oval-rose.jpg?v=3',
       designTitle: 'Frosted Rose Oval Reverie',
       style: 'Soft Natural Oval with Shimmering Rose Glow',
       ritual: 'Delicate Keratin Spa + Frosted Nude Enamel + Flexible Gel Shield',
       badge: 'ROMANTIC DELICACY',
     },
     'Oval__Metallic Bronze': {
-      image: '/images/nails/oval-champagne.jpg',
+      image: '/images/nails/oval-bronze.jpg?v=3',
       designTitle: 'Molten Bronze Oval Glow',
       style: 'Natural Rounded Tips with Burnished Gold Leafing',
       ritual: 'Curved Edge Symmetry + Gold Mica Accents + Protective Resin Coat',
@@ -274,42 +274,42 @@ export const NailArtStudio = ({ onDiscoverLook }) => {
 
     // 6. SQUOVAL COMBINATIONS (Straight sides with softly rounded square corners)
     'Squoval__Champagne Nude': {
-      image: '/images/nails/squoval-champagne.jpg',
+      image: '/images/nails/squoval-champagne.jpg?v=3',
       designTitle: 'Soft Balanced Champagne Squoval',
       style: 'Straight Lines with Softened Corners in Golden Nude',
       ritual: 'Precision Hybrid Filing + Golden Champagne Sheen + Strengthener Base',
       badge: 'VERSATILE BEAUTY',
     },
     'Squoval__Velvet Rouge': {
-      image: '/images/nails/squoval-rouge.jpg',
+      image: '/images/nails/squoval-rouge.jpg?v=3',
       designTitle: 'Signature Velvet Rouge Squoval',
       style: 'Softened Square-Oval Silhouette in Opulent Wine',
       ritual: 'Balancing Edge Buff + High-Saturation Crimson + High-Gloss Glass Glaze',
       badge: 'CLASSIC REINVENTED',
     },
     'Squoval__Pure Pearl': {
-      image: '/images/nails/squoval-champagne.jpg',
+      image: '/images/nails/squoval-pearl.jpg?v=3',
       designTitle: 'Pearlized Squoval Luminescence',
       style: 'Clean Hybrid Contour with Iridescent Opal Pigment',
       ritual: 'Russian Manicure + Pearlescent Powder Buff + Protective Gel Barrier',
       badge: 'MINERAL PURITY',
     },
     'Squoval__Obsidian Noir': {
-      image: '/images/nails/squoval-noir.jpg',
+      image: '/images/nails/squoval-noir.jpg?v=3',
       designTitle: 'Obsidian Velvet Squoval Polish',
       style: 'Balanced Softened Corners in Jet Black Mirror Finish',
       ritual: 'Precision Contour + Deep Charcoal Base + Ultra-Hard UV Gloss Shield',
       badge: 'TIMELESS DRAMA',
     },
     'Squoval__Frosted Rose': {
-      image: '/images/nails/squoval-rose.jpg',
+      image: '/images/nails/squoval-rose.jpg?v=3',
       designTitle: 'Frosted Rose Squoval Essence',
       style: 'Softly Rounded Square in Delicate Rose Sheer',
       ritual: 'Hydrating Botanical Soak + Soft Pink Shimmer + High-Gloss Armor',
       badge: 'DAILY LUXURY',
     },
     'Squoval__Metallic Bronze': {
-      image: '/images/nails/squoval-noir.jpg',
+      image: '/images/nails/squoval-bronze.jpg?v=3',
       designTitle: 'Gilded Bronze Squoval Accents',
       style: 'Balanced Hybrid Tips with Radiant Bronze Sheen',
       ritual: 'Structured Base Coat + Burnished Metallic Bronze + Diamond Topcoat',
@@ -319,12 +319,12 @@ export const NailArtStudio = ({ onDiscoverLook }) => {
 
   // Safe shape-strict fallback mapping
   const shapeFallbackMap = {
-    'Almond': '/images/nails/almond-champagne.jpg',
-    'Coffin': '/images/nails/coffin-champagne.jpg',
-    'Stiletto': '/images/nails/stiletto-champagne.jpg',
-    'Square': '/images/nails/square-champagne.jpg',
-    'Oval': '/images/nails/oval-champagne.jpg',
-    'Squoval': '/images/nails/squoval-champagne.jpg',
+    'Almond': '/images/nails/almond-champagne.jpg?v=3',
+    'Coffin': '/images/nails/coffin-champagne.jpg?v=3',
+    'Stiletto': '/images/nails/stiletto-champagne.jpg?v=3',
+    'Square': '/images/nails/square-champagne.jpg?v=3',
+    'Oval': '/images/nails/oval-champagne.jpg?v=3',
+    'Squoval': '/images/nails/squoval-champagne.jpg?v=3',
   };
 
   const lookupKey = `${selectedShape}__${selectedColor}`;

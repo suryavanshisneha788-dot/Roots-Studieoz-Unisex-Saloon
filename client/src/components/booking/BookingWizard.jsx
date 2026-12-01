@@ -736,6 +736,7 @@ export const BookingWizard = () => {
             </h3>
 
             <div
+              className="booking-card-panel"
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',

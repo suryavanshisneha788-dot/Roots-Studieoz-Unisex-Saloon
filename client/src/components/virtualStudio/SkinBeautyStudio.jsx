@@ -71,6 +71,7 @@ export const SkinBeautyStudio = ({ onDiscoverLook }) => {
 
       {/* Category Selection Tabs */}
       <div
+        className="studio-tabs-row"
         style={{
           display: 'flex',
           justifyContent: 'center',
@@ -107,6 +108,7 @@ export const SkinBeautyStudio = ({ onDiscoverLook }) => {
 
       {/* Active Ritual Spotlight Display */}
       <div
+        className="studio-spotlight-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
@@ -119,7 +121,7 @@ export const SkinBeautyStudio = ({ onDiscoverLook }) => {
         }}
       >
         {/* Left: Atmospheric Photography */}
-        <div style={{ position: 'relative', height: '440px' }}>
+        <div className="studio-spotlight-media" style={{ position: 'relative', height: '440px' }}>
           <img
             src={activeData.image}
             alt={activeData.title}
@@ -178,6 +180,7 @@ export const SkinBeautyStudio = ({ onDiscoverLook }) => {
 
         {/* Right: Detailed Specifications */}
         <div
+          className="studio-spotlight-body"
           style={{
             padding: '36px 36px 36px 12px',
             display: 'flex',

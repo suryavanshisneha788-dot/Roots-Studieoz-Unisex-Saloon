@@ -492,6 +492,7 @@ export const AboutSection = () => {
 
           {/* Studio Selector Tabs */}
           <div
+            className="about-tabs-grid"
             style={{
               display: 'flex',
               justifyContent: 'center',
@@ -534,7 +535,7 @@ export const AboutSection = () => {
 
           {/* Active Studio Feature Card */}
           <div
-            className="reveal-zoom-in"
+            className="reveal-zoom-in about-studio-card"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
@@ -546,7 +547,7 @@ export const AboutSection = () => {
               boxShadow: '0 20px 45px rgba(0, 0, 0, 0.7)'
             }}
           >
-            <div className="reveal-slide-left" style={{ height: '320px', position: 'relative' }}>
+            <div className="reveal-slide-left about-studio-img" style={{ height: '320px', position: 'relative' }}>
               <img
                 src={currentStudioData.image}
                 alt={currentStudioData.name}
@@ -569,7 +570,7 @@ export const AboutSection = () => {
             </div>
 
             <div
-              className="reveal-fade-up"
+              className="reveal-fade-up about-studio-body"
               style={{
                 padding: '24px 24px 24px 12px',
                 display: 'flex',

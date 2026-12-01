@@ -416,7 +416,12 @@ export const GallerySection = () => {
             grid-template-columns: repeat(2, 1fr) !important;
           }
         }
-        @media (max-width: 767px) {
+        @media (min-width: 360px) and (max-width: 767px) {
+          .gallery-responsive-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+          }
+        }
+        @media (max-width: 359px) {
           .gallery-responsive-grid {
             grid-template-columns: 1fr !important;
           }

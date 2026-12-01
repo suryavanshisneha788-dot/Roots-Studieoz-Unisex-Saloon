@@ -150,6 +150,7 @@ export const ServiceCardItem = ({ service, accentColor = '#C6A15B', onBookClick 
 
       {/* Bottom Consultation Footnote */}
       <div
+        className="service-card-footer"
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -160,6 +161,7 @@ export const ServiceCardItem = ({ service, accentColor = '#C6A15B', onBookClick 
         }}
       >
         <span
+          className="service-card-footnote"
           style={{
             fontFamily: 'var(--font-sans)',
             fontSize: '0.72rem',
