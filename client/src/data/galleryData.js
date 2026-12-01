@@ -32,7 +32,7 @@ export const galleryItems = [
     categoryName: 'Hair Transformation',
     title: 'Precision Layered Silhouette',
     subtitle: 'Architectural unisex haircutting honoring natural movement',
-    image: 'https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1200&q=85',
+    image: '/images/precision-layered-hair.jpg',
   },
 
   // 2. Hair Transformation - Male Hairstyle
@@ -62,7 +62,7 @@ export const galleryItems = [
     categoryName: 'Nail Art',
     title: 'Haute Champagne Chrome Glaze',
     subtitle: 'Pearlized metallic mirror finish on structured gel',
-    image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1200&q=85',
+    image: '/images/champagne-chrome-glaze.jpg',
   },
 
   // 5. Makeup Portfolio - Glamorous Professional Makeup
@@ -92,7 +92,7 @@ export const galleryItems = [
     categoryName: 'Sanctuary & Interior',
     title: 'Haute Coiffure Flagship Sanctuary',
     subtitle: 'Ergonomic styling suites and warm champagne ambiance',
-    image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85',
+    image: '/images/flagship-sanctuary.jpg',
   },
 
   // 8. Professional Salon Experience - Actual Salon Service

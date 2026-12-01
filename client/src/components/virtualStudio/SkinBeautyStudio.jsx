@@ -29,7 +29,8 @@ export const SkinBeautyStudio = ({ onDiscoverLook }) => {
       title: 'DEEP PORE CLARIFYING & DETOX',
       subtitle: 'Sebum Normalization & Oxygenation',
       desc: 'Targeted clarifying protocol to decongest stubborn pores, eliminate impurities, and restore clean clarity without stripping skin oils.',
-      image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80',
+      image: '/images/purifying-detox.jpg',
+      objectPosition: 'center 25%',
       benefits: ['Thorough extraction hygiene', 'Refined pore visibility', 'Anti-pollution defense', 'Matte, fresh finish'],
       ritual: 'Steam Softening &bull; Ultrasonic Decongest &bull; Soothing Clay',
     },
@@ -38,7 +39,8 @@ export const SkinBeautyStudio = ({ onDiscoverLook }) => {
       title: 'CALMING & SENSITIVE DEFENSE',
       subtitle: 'Gentle Botanical Fortification',
       desc: 'Hypoallergenic soothing care curated for easily reactive or inflamed skin, focusing on cooling chamomile and ceramide nourishment.',
-      image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+      image: '/images/barrier-care.jpg',
+      objectPosition: 'center 25%',
       benefits: ['Soothes environmental sensitivity', 'Gentle non-abrasive touches', 'Reinforces barrier resilience', 'Dermatologist-aligned care'],
       ritual: 'Cooling Compress &bull; Centella Infusion &bull; Calming Ceramide Veil',
     },
@@ -131,7 +133,7 @@ export const SkinBeautyStudio = ({ onDiscoverLook }) => {
               objectFit: 'cover',
               objectPosition: activeData.objectPosition || 'center',
               display: 'block',
-              filter: activeData.id === 'Deep Hydration' ? 'brightness(0.96) contrast(1.05)' : 'brightness(0.85) contrast(1.1)',
+              filter: activeData.id === 'Radiance Glow' ? 'brightness(0.85) contrast(1.1)' : 'brightness(0.96) contrast(1.05)',
             }}
           />
           <div
